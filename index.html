@@ -6,10 +6,10 @@
   <title>NIRAJ — Video Editor</title>
   <meta name="description" content="Portfolio of Niraj — High-impact, retention-focused video editor for creators and brands.">
 
-  <!-- Google Fonts: Bebas Neue (The Batman Cinema Title), Anton, Space Grotesk & Plus Jakarta Sans -->
+  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Font Awesome Icons (Socials & Stars) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -18,6 +18,13 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- Ambient Mesh Glow Orbs & Subtle Cinematic Film Grain Overlay -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="ambient-orb ambient-orb-violet"></span>
+    <span class="ambient-orb ambient-orb-cyan"></span>
+  </div>
+  <div class="film-grain-overlay" aria-hidden="true"></div>
 
   <!-- =========================================================================
        MINIMAL FLOATING TOP NAVBAR
@@ -32,15 +39,14 @@
           <a href="#contact" class="nav-link" data-index="2">Contact</a>
         </nav>
 
-        <!-- Minimal Sleek Sound On/Off Toggle Button -->
-        <button class="music-toggle-btn" id="musicToggleBtn" aria-label="Toggle background music" title="Toggle Sound">
-          <span class="music-bars" id="musicBars">
+        <!-- Minimal Sleek Liquid-Glass Sound Equalizer Toggle Button -->
+        <button class="music-toggle-btn" id="audioToggle" aria-label="Toggle background music" title="Toggle Sound">
+          <span class="music-bars" id="musicBars" aria-hidden="true">
             <span class="bar bar-1"></span>
             <span class="bar bar-2"></span>
             <span class="bar bar-3"></span>
             <span class="bar bar-4"></span>
           </span>
-          <i class="fa-solid fa-volume-xmark music-icon" id="musicIcon"></i>
         </button>
       </div>
     </div>
@@ -75,18 +81,148 @@
         <video class="bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata">
           <source src="bg1.mp4" type="video/mp4">
         </video>
-        <!-- Subtle dark vignette so text is crisp and video stays vibrant -->
-        <div class="video-overlay overlay-subtle"></div>
+        <!-- Cinematic Edge Vignette & Contrast Layer -->
+        <div class="hero-vignette" aria-hidden="true"></div>
       </div>
 
-      <!-- Minimal Foreground: 3D Mouse Parallax 'The Batman' Style Title -->
+      <!-- Minimal Foreground: Custom 3D Chrome Liquid-Metal PNG Logo -->
       <div class="hero-foreground">
         <div class="hero-3d-wrapper" id="hero3dWrapper">
-          <h1 class="batman-title" id="heroTitle">
-            <span class="batman-line line-top">NIRAJ</span>
-            <span class="batman-line line-bottom">EDITS</span>
+          <h1 class="hero-logo-title" id="heroTitle">
+            <span class="hero-logo-shine-wrap">
+              <img src="bg1.png" alt="NIRAJ" class="hero-3d-png">
+              <span class="hero-logo-glint" aria-hidden="true"></span>
+            </span>
           </h1>
           <span class="hero-tag">VIDEO EDITOR</span>
+
+          <!-- Liquid-Glass Hero Action Pills -->
+          <div class="hero-cta-group">
+            <button type="button" class="hero-cta-btn hero-cta-primary" id="openShowreelBtn">
+              <i class="fa-solid fa-play" aria-hidden="true"></i>
+              <span>Watch Showreel</span>
+            </button>
+            <a href="#contact" class="hero-cta-btn hero-cta-secondary" id="heroBookBtn">
+              <span>Hire Me / Book Edit</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Translucent Silver-Blue Arctic Mist -->
+      <div class="hero-arctic-mist" aria-hidden="true"></div>
+
+      <!-- Cozy Winter Character (char.png), Canvas Bonfire & Dogs (Bottom-Left) -->
+      <div class="winter-bonfire-scene" id="winter-bonfire-scene" aria-hidden="true">
+        <div class="bonfire-warm-glow"></div>
+        <div class="bonfire-cold-glow"></div>
+
+        <!-- Interactive Winter Character Image (Click/Poke Reaction + Red Mark) -->
+        <div class="winter-char-wrap" id="winterCharWrap">
+          <img
+            id="winterCharImg"
+            src="char.png"
+            onerror="this.onerror=null;this.src='char.jpg';if(this.nextElementSibling){this.nextElementSibling.style.webkitMaskImage='none';this.nextElementSibling.style.maskImage='none';}"
+            alt="Winter Character"
+            class="winter-char-img"
+          >
+          <span class="winter-char-firelight" aria-hidden="true"></span>
+
+          <!-- Glowing Red Injury Bump & Anime Cross-Scratch Overlay -->
+          <div class="char-red-mark" id="charRedMark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="11" fill="rgba(239, 68, 68, 0.35)"/>
+              <circle cx="20" cy="20" r="5.5" fill="rgba(239, 68, 68, 0.72)"/>
+              <path d="M10 13 L29 27 M28 11 L12 28" stroke="#FCA5A5" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M10 13 L29 27 M28 11 L12 28" stroke="#EF4444" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Frosted-Glass Reaction Pill ("B-B-Brrr! Hey!!" or "Ouch! Hey!! 💢") -->
+          <div class="char-anger-bubble" id="charReactionBubble" aria-hidden="true">
+            <span class="anger-text" id="charReactionText">B-B-Brrr! Hey!!</span>
+          </div>
+        </div>
+
+        <!-- 60fps Interactive Particle-Animated Bonfire Canvas -->
+        <canvas id="bonfireCanvas" class="bonfire-canvas" aria-hidden="true"></canvas>
+
+        <!-- Cozy Mother Dog & Puppy Warming on the Right Side of the Bonfire -->
+        <div class="winter-dogs-wrap" id="winterDogsWrap" aria-hidden="true">
+          <img
+            src="dogs.png"
+            alt="Cozy Mother Dog and Puppy"
+            class="winter-dogs-img"
+            onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.style.display='block';}"
+          >
+          <!-- Detailed Inline SVG Fallback (Mother Golden Dog Curled with Puppy) -->
+          <svg class="winter-dogs-svg" viewBox="0 0 150 105" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+            <defs>
+              <linearGradient id="motherFurGrad" x1="0%" y1="30%" x2="100%" y2="85%">
+                <stop offset="0%" stop-color="#FDBA74"/>
+                <stop offset="28%" stop-color="#D97706"/>
+                <stop offset="72%" stop-color="#B45309"/>
+                <stop offset="100%" stop-color="#78350F"/>
+              </linearGradient>
+              <linearGradient id="puppyFurGrad" x1="0%" y1="20%" x2="100%" y2="90%">
+                <stop offset="0%" stop-color="#FEF3C7"/>
+                <stop offset="45%" stop-color="#FDE68A"/>
+                <stop offset="100%" stop-color="#D97706"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Soft Ground Shadow Beneath Dogs -->
+            <ellipse cx="78" cy="96" rx="58" ry="8" fill="rgba(2, 6, 23, 0.65)"/>
+
+            <!-- Gently Wagging Mother Tail (Right) -->
+            <path class="dog-tail" d="M122 83 Q141 78 144 65 Q134 67 125 75 Z" fill="#B45309" stroke="#78350F" stroke-width="1"/>
+
+            <!-- Mother Dog Body Curled Around Puppy (Warm Fire Rim on Left Facing Flames) -->
+            <g class="mother-dog-body">
+              <path d="M36 93 Q30 62 56 48 Q88 38 118 56 Q136 70 124 91 Q95 97 36 93 Z" fill="url(#motherFurGrad)"/>
+              <!-- Cream Belly & Chest Highlight Facing Fire -->
+              <path d="M35 84 Q34 65 49 56 Q55 68 48 86 Z" fill="#FDE68A" opacity="0.82"/>
+              <!-- Warm Orange Firelight Rim Along Left Silhouette -->
+              <path d="M35 88 Q31 64 52 50" stroke="#FB923C" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+
+              <!-- Mother Head Resting Calmly Facing Left Toward Flames -->
+              <g class="mother-dog-head">
+                <ellipse cx="44" cy="48" rx="18" ry="15" fill="#D97706"/>
+                <!-- Snout & Muzzle Facing Left -->
+                <path d="M30 46 Q19 48 20 55 Q24 60 36 58 Z" fill="#FDE68A"/>
+                <ellipse cx="21" cy="51" rx="2.7" ry="2" fill="#1E293B"/>
+                <!-- Warm Firelight Catchlight on Muzzle & Cheek -->
+                <path d="M21 49 Q26 45 36 41" stroke="#FDE047" stroke-opacity="0.72" stroke-width="1.2" stroke-linecap="round"/>
+                <!-- Closed Peaceful Eye & Gentle Brow -->
+                <path d="M34 45 Q38 48 42 45" stroke="#451A03" stroke-width="1.7" stroke-linecap="round"/>
+                <!-- Floppy Soft Ear -->
+                <path d="M47 39 Q59 42 57 59 Q50 63 45 55 Z" fill="#92400E" stroke="#78350F" stroke-width="0.9"/>
+              </g>
+
+              <!-- Protective Front Paw Stretched Toward Fire -->
+              <path d="M27 88 Q36 82 50 86 Q53 93 42 95 L26 94 Z" fill="#F59E0B" stroke="#FB923C" stroke-opacity="0.75" stroke-width="1.1"/>
+              <path d="M31 94 L31 90 M36 94 L36 90" stroke="#78350F" stroke-width="0.9" stroke-linecap="round"/>
+            </g>
+
+            <!-- Cozy Little Puppy Curled Snugly Inside Mother's Warm Embrace -->
+            <g class="puppy-dog">
+              <!-- Fluffy Puppy Body -->
+              <path d="M52 93 Q50 75 66 72 Q84 71 88 85 Q87 94 52 93 Z" fill="url(#puppyFurGrad)"/>
+              <path d="M53 89 Q53 77 65 73" stroke="#FB923C" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+              <!-- Tiny Puppy Tail -->
+              <path d="M86 85 Q95 80 96 74 Q91 75 86 80 Z" fill="#F59E0B"/>
+              <!-- Cute Puppy Head Facing Left -->
+              <circle cx="58" cy="72" r="10.5" fill="#FDE68A"/>
+              <ellipse cx="48.5" cy="74.5" rx="4.2" ry="3.2" fill="#FEF3C7"/>
+              <ellipse cx="46" cy="73.5" rx="1.8" ry="1.3" fill="#1E293B"/>
+              <!-- Puppy Blinking / Cozy Eyes -->
+              <path class="puppy-eye" d="M51 70.5 Q53.5 72.5 56 70.5" stroke="#451A03" stroke-width="1.4" stroke-linecap="round"/>
+              <!-- Floppy Golden Puppy Ear -->
+              <path d="M61 65 Q69 68 67 79 Q62 81 59 75 Z" fill="#B45309"/>
+              <!-- Tiny Puppy Paw -->
+              <ellipse cx="49" cy="91" rx="5.5" ry="3" fill="#FEF3C7" stroke="#FB923C" stroke-opacity="0.65" stroke-width="0.9"/>
+            </g>
+          </svg>
         </div>
       </div>
 
@@ -111,13 +247,13 @@
 
       <!-- Section Content -->
       <div class="section-content">
-        <div class="section-header">
+        <div class="section-header rack-reveal">
           <h2 class="section-title">Worked With</h2>
           <p class="section-subtitle">Collaborated with top creators to craft high-retention content</p>
         </div>
 
         <!-- Overlapping Tilted Card Deck (6 Square Creator Cards) -->
-        <div class="card-deck-container">
+        <div class="card-deck-container rack-reveal">
           <div class="card-deck" id="cardDeck">
 
             <!-- 
@@ -311,7 +447,7 @@
              ================================================================= -->
         <div class="packages-glass-container">
           <!-- Glass Section Header -->
-          <div class="packages-header">
+          <div class="packages-header rack-reveal">
             <span class="packages-tag"><i class="fa-solid fa-gem"></i> TRANSPARENT PRICING</span>
             <h2 class="packages-heading">EDITING PACKAGES</h2>
             <p class="packages-subtext">Transparent pricing for long-form & gaming edits</p>
@@ -321,7 +457,7 @@
           <div class="packages-grid">
 
             <!-- Card 1 — BASIC ($20) -->
-            <article class="package-card glass-card-basic">
+            <article class="package-card glass-card-basic rack-reveal">
               <div class="package-top">
                 <span class="package-tier">BASIC</span>
                 <div class="package-price-wrap">
@@ -358,14 +494,14 @@
               </ul>
 
               <!-- CTA Button -->
-              <a href="https://wa.me/?text=Hi%20Niraj,%20I'm%20interested%20in%20the%20Basic%20Package%20($20)%20for%20my%20video!" target="_blank" rel="noopener noreferrer" class="btn-package btn-pkg-basic">
+              <a href="https://wa.me/919279868461?text=Hi%20Niraj,%20I'm%20interested%20in%20the%20Basic%20Package%20($20)%20for%20my%20video!" target="_blank" rel="noopener noreferrer" class="btn-package btn-pkg-basic">
                 <span>Book Basic</span>
                 <i class="fa-solid fa-arrow-right"></i>
               </a>
             </article>
 
             <!-- Card 2 — STANDARD ($45) [Highlight as Popular] -->
-            <article class="package-card glass-card-standard is-popular">
+            <article class="package-card glass-card-standard is-popular rack-reveal">
               <div class="popular-badge">
                 <i class="fa-solid fa-fire"></i> MOST POPULAR
               </div>
@@ -405,14 +541,14 @@
               </ul>
 
               <!-- CTA Button -->
-              <a href="https://wa.me/?text=Hi%20Niraj,%20I'm%20interested%20in%20the%20Standard%20Package%20($45)%20for%20my%20video!" target="_blank" rel="noopener noreferrer" class="btn-package btn-pkg-standard">
+              <a href="https://wa.me/919279868461?text=Hi%20Niraj,%20I'm%20interested%20in%20the%20Standard%20Package%20($45)%20for%20my%20video!" target="_blank" rel="noopener noreferrer" class="btn-package btn-pkg-standard">
                 <span>Book Standard</span>
                 <i class="fa-solid fa-arrow-right"></i>
               </a>
             </article>
 
             <!-- Card 3 — PREMIUM ($80) -->
-            <article class="package-card glass-card-premium">
+            <article class="package-card glass-card-premium rack-reveal">
               <div class="package-top">
                 <span class="package-tier">PREMIUM</span>
                 <div class="package-price-wrap">
@@ -449,7 +585,7 @@
               </ul>
 
               <!-- CTA Button -->
-              <a href="https://wa.me/?text=Hi%20Niraj,%20I'm%20interested%20in%20the%20Premium%20Package%20($80)%20for%20my%20video!" target="_blank" rel="noopener noreferrer" class="btn-package btn-pkg-premium">
+              <a href="https://wa.me/919279868461?text=Hi%20Niraj,%20I'm%20interested%20in%20the%20Premium%20Package%20($80)%20for%20my%20video!" target="_blank" rel="noopener noreferrer" class="btn-package btn-pkg-premium">
                 <span>Book Premium</span>
                 <i class="fa-solid fa-arrow-right"></i>
               </a>
@@ -461,7 +597,7 @@
         <div class="contact-ratings-grid">
 
           <!-- Left Column: Client Ratings Summary & Reviews -->
-          <div class="panel-box ratings-panel">
+          <div class="panel-box ratings-panel rack-reveal">
             <div class="rating-header">
               <div class="score-badge">
                 <span class="score-num">5.0</span>
@@ -508,7 +644,7 @@
           </div>
 
           <!-- Right Column: Direct Contact Interactive Actions -->
-          <div class="panel-box contact-panel">
+          <div class="panel-box contact-panel rack-reveal">
             <div class="contact-header">
               <h2 class="contact-title">Let's Work</h2>
               <p class="contact-desc">Ready to scale your channel retention and produce standout edits? Connect directly below.</p>
@@ -516,70 +652,26 @@
 
             <!-- Sleek Interactive Contact Action Buttons -->
             <div class="contact-actions-list">
-              <!-- 
-                =================================================================
-                [CONTACT LINK: INSTAGRAM]
-                Replace 'https://instagram.com/yourhandle' with your actual URL
-                =================================================================
-              -->
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="contact-btn btn-instagram">
+              <!-- [CONTACT LINK: INSTAGRAM] -->
+              <a href="https://www.instagram.com/niraj.11x?jplx=MWxjdTU0bzF4d2Vkcg==" target="_blank" rel="noopener noreferrer" class="contact-btn btn-instagram">
                 <div class="btn-icon">
                   <i class="fa-brands fa-instagram"></i>
                 </div>
                 <div class="btn-label-group">
                   <span class="btn-platform">Instagram</span>
-                  <span class="btn-handle">@niraj.edits</span>
+                  <span class="btn-handle">@niraj.11x</span>
                 </div>
                 <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
               </a>
 
-              <!-- 
-                =================================================================
-                [CONTACT LINK: WHATSAPP]
-                Replace phone number: 'https://wa.me/1234567890?text=Hi%20Niraj'
-                =================================================================
-              -->
-              <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="contact-btn btn-whatsapp">
+              <!-- [CONTACT LINK: WHATSAPP] -->
+              <a href="https://wa.me/919279868461?text=Hi%20Niraj%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20video%20edit." target="_blank" rel="noopener noreferrer" class="contact-btn btn-whatsapp">
                 <div class="btn-icon">
                   <i class="fa-brands fa-whatsapp"></i>
                 </div>
                 <div class="btn-label-group">
                   <span class="btn-platform">WhatsApp</span>
-                  <span class="btn-handle">Direct Chat & Scoping</span>
-                </div>
-                <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
-              </a>
-
-              <!-- 
-                =================================================================
-                [CONTACT LINK: X / TWITTER]
-                Replace URL: 'https://x.com/yourhandle'
-                =================================================================
-              -->
-              <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="contact-btn btn-x">
-                <div class="btn-icon">
-                  <i class="fa-brands fa-x-twitter"></i>
-                </div>
-                <div class="btn-label-group">
-                  <span class="btn-platform">X (Twitter)</span>
-                  <span class="btn-handle">@niraj_edits</span>
-                </div>
-                <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
-              </a>
-
-              <!-- 
-                =================================================================
-                [CONTACT LINK: FACEBOOK]
-                Replace URL: 'https://facebook.com/yourhandle'
-                =================================================================
-              -->
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="contact-btn btn-facebook">
-                <div class="btn-icon">
-                  <i class="fa-brands fa-facebook-f"></i>
-                </div>
-                <div class="btn-label-group">
-                  <span class="btn-platform">Facebook</span>
-                  <span class="btn-handle">Niraj Edits</span>
+                  <span class="btn-handle">Direct Chat &amp; Scoping</span>
                 </div>
                 <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
               </a>
@@ -598,8 +690,135 @@
 
   </main>
 
+  <!-- Interactive Glowing Blue Morpho Butterfly -->
+  <div class="interactive-butterfly" id="interactive-butterfly" role="button" tabindex="0" aria-label="Glowing Blue Morpho Butterfly">
+    <!-- Visual Container (Wings + Body) -->
+    <div class="butterfly-visual" id="butterflyVisual">
+      <div class="butterfly-rig">
+        <!-- Left Wing (Symmetrical Mirrored 3D Flap) -->
+        <div class="wing-mirror">
+          <div class="wing wing-left">
+            <svg viewBox="0 0 64 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="morphoBlueL" cx="10%" cy="48%" r="88%">
+                  <stop offset="0%" stop-color="#7DD3FC"/>
+                  <stop offset="32%" stop-color="#0EA5E9"/>
+                  <stop offset="68%" stop-color="#0284C7"/>
+                  <stop offset="100%" stop-color="#1E3A8A"/>
+                </radialGradient>
+              </defs>
+              <!-- Velvety Dark-Black Outer Forewing Margin -->
+              <path d="M1 46C8 24 28 4 54 6C62 7 63 18 57 32C52 43 40 49 24 50C12 51 5 49 1 46Z" fill="#090D16"/>
+              <!-- Velvety Dark-Black Scalloped Hindwing Margin -->
+              <path d="M1 50C14 50 38 51 44 63C47 69 44 77 38 82C33 88 26 94 17 92C9 90 3 78 1 65Z" fill="#090D16"/>
+
+              <!-- Luminous Electric-Blue Metallic Forewing -->
+              <path d="M2 45C9 27 26 11 46 13C49 14 47 26 40 36C33 44 20 47 2 45Z" fill="url(#morphoBlueL)"/>
+              <!-- Luminous Electric-Blue Metallic Hindwing -->
+              <path d="M2 52C15 52 31 54 35 64C37 72 31 82 22 85C13 86 5 76 2 52Z" fill="url(#morphoBlueL)"/>
+
+              <!-- Delicate Dark Morpho Wing Veins -->
+              <path d="M3 44C16 33 30 22 45 16M3 45C18 37 32 30 43 26M3 46C18 43 30 41 37 38M4 53C16 56 26 60 34 65M3 55C14 62 24 69 29 77M3 57C11 66 17 75 19 84" stroke="#090D16" stroke-opacity="0.72" stroke-width="1.25" stroke-linecap="round"/>
+
+              <!-- Crisp White Dots Along Outer Black Wing Borders -->
+              <g fill="#FFFFFF" fill-opacity="0.92">
+                <circle cx="51" cy="11" r="1.4"/>
+                <circle cx="55.5" cy="15.5" r="1.5"/>
+                <circle cx="57" cy="21.5" r="1.3"/>
+                <circle cx="54.5" cy="27.5" r="1.4"/>
+                <circle cx="50" cy="34" r="1.2"/>
+                <circle cx="44" cy="40.5" r="1.2"/>
+                <circle cx="40.5" cy="64" r="1.2"/>
+                <circle cx="41" cy="70.5" r="1.35"/>
+                <circle cx="37.5" cy="77" r="1.3"/>
+                <circle cx="32.5" cy="83.5" r="1.25"/>
+                <circle cx="25.5" cy="88.5" r="1.15"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Wing (Symmetrical 3D Flap) -->
+        <div class="wing wing-right">
+          <svg viewBox="0 0 64 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="morphoBlueR" cx="10%" cy="48%" r="88%">
+                <stop offset="0%" stop-color="#7DD3FC"/>
+                <stop offset="32%" stop-color="#0EA5E9"/>
+                <stop offset="68%" stop-color="#0284C7"/>
+                <stop offset="100%" stop-color="#1E3A8A"/>
+              </radialGradient>
+            </defs>
+            <!-- Velvety Dark-Black Outer Forewing Margin -->
+            <path d="M1 46C8 24 28 4 54 6C62 7 63 18 57 32C52 43 40 49 24 50C12 51 5 49 1 46Z" fill="#090D16"/>
+            <!-- Velvety Dark-Black Scalloped Hindwing Margin -->
+            <path d="M1 50C14 50 38 51 44 63C47 69 44 77 38 82C33 88 26 94 17 92C9 90 3 78 1 65Z" fill="#090D16"/>
+
+            <!-- Luminous Electric-Blue Metallic Forewing -->
+            <path d="M2 45C9 27 26 11 46 13C49 14 47 26 40 36C33 44 20 47 2 45Z" fill="url(#morphoBlueR)"/>
+            <!-- Luminous Electric-Blue Metallic Hindwing -->
+            <path d="M2 52C15 52 31 54 35 64C37 72 31 82 22 85C13 86 5 76 2 52Z" fill="url(#morphoBlueR)"/>
+
+            <!-- Delicate Dark Morpho Wing Veins -->
+            <path d="M3 44C16 33 30 22 45 16M3 45C18 37 32 30 43 26M3 46C18 43 30 41 37 38M4 53C16 56 26 60 34 65M3 55C14 62 24 69 29 77M3 57C11 66 17 75 19 84" stroke="#090D16" stroke-opacity="0.72" stroke-width="1.25" stroke-linecap="round"/>
+
+            <!-- Crisp White Dots Along Outer Black Wing Borders -->
+            <g fill="#FFFFFF" fill-opacity="0.92">
+              <circle cx="51" cy="11" r="1.4"/>
+              <circle cx="55.5" cy="15.5" r="1.5"/>
+              <circle cx="57" cy="21.5" r="1.3"/>
+              <circle cx="54.5" cy="27.5" r="1.4"/>
+              <circle cx="50" cy="34" r="1.2"/>
+              <circle cx="44" cy="40.5" r="1.2"/>
+              <circle cx="40.5" cy="64" r="1.2"/>
+              <circle cx="41" cy="70.5" r="1.35"/>
+              <circle cx="37.5" cy="77" r="1.3"/>
+              <circle cx="32.5" cy="83.5" r="1.25"/>
+              <circle cx="25.5" cy="88.5" r="1.15"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Sleek Dark Central Thorax, Abdomen & Slender Antennae -->
+        <svg class="butterfly-body" viewBox="0 0 28 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Slender Curved Antennae -->
+          <path d="M12.5 32C10 20 6 12 2.5 8M15.5 32C18 20 22 12 25.5 8" stroke="#090D16" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M12.5 32C10 20 6 12 2.5 8M15.5 32C18 20 22 12 25.5 8" stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="0.6" stroke-linecap="round"/>
+          <circle cx="2.3" cy="7.8" r="1.35" fill="#090D16"/>
+          <circle cx="25.7" cy="7.8" r="1.35" fill="#090D16"/>
+          <!-- Head, Thorax & Sleek Dark Abdomen -->
+          <ellipse cx="14" cy="34.5" rx="3.1" ry="3" fill="#090D16"/>
+          <ellipse cx="14" cy="44" rx="3.8" ry="8.2" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.7"/>
+          <path d="M14 51.5C16.8 54 16.5 68 14 79C11.5 68 11.2 54 14 51.5Z" fill="#090D16"/>
+          <line x1="14" y1="38" x2="14" y2="73" stroke="#7DD3FC" stroke-opacity="0.4" stroke-width="0.85" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frosted-Glass Showreel Popup Modal -->
+  <div class="showreel-modal" id="showreelModal" role="dialog" aria-modal="true" aria-labelledby="showreelTitle" hidden>
+    <div class="showreel-modal-dialog">
+      <div class="showreel-modal-header">
+        <span class="showreel-modal-title" id="showreelTitle">NIRAJ &mdash; SHOWREEL</span>
+        <button type="button" class="showreel-close-btn" id="closeShowreelBtn" aria-label="Close Showreel">&times;</button>
+      </div>
+      <div class="showreel-video-wrap">
+        <video id="showreelVideo" src="bg2.mp4" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Liquid-Glass Custom Cursor Ring (Desktop Only) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="custom-cursor-label" id="customCursorLabel"></span>
+  </div>
+
   <!-- Hidden Background Music Player (Preload & Loop) -->
-  <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+  <!-- Hardware-Accelerated Winter Snowfall & Click Ice-Crack Canvas Overlay -->
+  <canvas id="winterFxCanvas" aria-hidden="true"></canvas>
 
   <!-- Script -->
   <script src="script.js"></script>
