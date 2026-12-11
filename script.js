@@ -1446,7 +1446,7 @@
     }
 
     window.addEventListener('pointerdown', (e) => {
-      if (e.button !== undefined && e.button !== 0) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target && e.target.closest('#showreelModal, #bonfireCanvas, #winterCharImg')) return;
 
       const now = performance.now();
@@ -1740,6 +1740,10 @@
 
     syncBonfireCanvasSize();
     window.addEventListener('resize', syncBonfireCanvasSize, { passive: true });
+    if (typeof ResizeObserver === 'function') {
+      const bonfireResizeObserver = new ResizeObserver(syncBonfireCanvasSize);
+      bonfireResizeObserver.observe(canvas);
+    }
 
     const flames = [];
     const embers = [];
@@ -1870,14 +1874,14 @@
 
     if (charImgEl) {
       charImgEl.addEventListener('pointerdown', (e) => {
-        if (e.button !== undefined && e.button !== 0) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
         e.stopPropagation();
         triggerCharHurt(e.clientX, e.clientY);
       });
     }
 
     canvas.addEventListener('pointerdown', (e) => {
-      if (e.button !== undefined && e.button !== 0) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
       e.stopPropagation();
       if (isFireLit) {
         extinguishFire();
