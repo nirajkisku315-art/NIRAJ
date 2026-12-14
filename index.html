@@ -34,9 +34,9 @@
       <a href="#hero" class="nav-logo" aria-label="Niraj Home">NIRAJ</a>
       <div class="nav-right">
         <nav class="nav-links">
-          <a href="#hero" class="nav-link active" data-index="0">Home</a>
-          <a href="#worked-with" class="nav-link" data-index="1">Worked With</a>
-          <a href="#contact" class="nav-link" data-index="2">Contact</a>
+          <a href="#hero" class="nav-link active" data-target="hero">Home</a>
+          <a href="#worked-with-section" class="nav-link" data-target="worked-with-section">Worked With</a>
+          <a href="#contact" class="nav-link" data-target="contact">Contact</a>
         </nav>
 
         <!-- Minimal Sleek Liquid-Glass Sound Equalizer Toggle Button -->
@@ -56,13 +56,16 @@
        RIGHT VERTICAL SCROLL INDICATOR DOTS
        ========================================================================= -->
   <aside class="scroll-dots" aria-label="Section indicator">
-    <button class="dot-btn active" data-index="0" aria-label="Go to Section 1: Home">
+    <button class="dot-btn active" data-target="hero" aria-label="Go to Section 1: Home">
       <span class="dot-label">Home</span>
     </button>
-    <button class="dot-btn" data-index="1" aria-label="Go to Section 2: Worked With">
+    <button class="dot-btn" data-target="worked-with-section" aria-label="Go to Section 2: Worked With">
       <span class="dot-label">Worked With</span>
     </button>
-    <button class="dot-btn" data-index="2" aria-label="Go to Section 3: Contact">
+    <button class="dot-btn" data-target="featured-videos-section" aria-label="Go to Section 3: Featured Videos">
+      <span class="dot-label">Videos</span>
+    </button>
+    <button class="dot-btn" data-target="contact" aria-label="Go to Section 4: Contact">
       <span class="dot-label">Contact</span>
     </button>
   </aside>
@@ -85,15 +88,9 @@
         <div class="hero-vignette" aria-hidden="true"></div>
       </div>
 
-      <!-- Minimal Foreground: Custom 3D Chrome Liquid-Metal PNG Logo -->
+      <!-- Lower-Center Hero Foreground: Subtitle & Liquid-Glass Action Pills -->
       <div class="hero-foreground">
         <div class="hero-3d-wrapper" id="hero3dWrapper">
-          <h1 class="hero-logo-title" id="heroTitle">
-            <span class="hero-logo-shine-wrap">
-              <img src="bg1.png" alt="NIRAJ" class="hero-3d-png">
-              <span class="hero-logo-glint" aria-hidden="true"></span>
-            </span>
-          </h1>
           <span class="hero-tag">VIDEO EDITOR</span>
 
           <!-- Liquid-Glass Hero Action Pills -->
@@ -112,332 +109,168 @@
       <!-- Bottom Translucent Silver-Blue Arctic Mist -->
       <div class="hero-arctic-mist" aria-hidden="true"></div>
 
-      <!-- Cozy Winter Character (char.png), Canvas Bonfire & Dogs (Bottom-Left) -->
-      <div class="winter-bonfire-scene" id="winter-bonfire-scene" aria-hidden="true">
-        <div class="bonfire-warm-glow"></div>
-        <div class="bonfire-cold-glow"></div>
-
-        <!-- Interactive Winter Character Image (Click/Poke Reaction + Red Mark) -->
-        <div class="winter-char-wrap" id="winterCharWrap">
-          <img
-            id="winterCharImg"
-            src="char.png"
-            onerror="this.onerror=null;this.src='char.jpg';if(this.nextElementSibling){this.nextElementSibling.style.webkitMaskImage='none';this.nextElementSibling.style.maskImage='none';}"
-            alt="Winter Character"
-            class="winter-char-img"
-          >
-          <span class="winter-char-firelight" aria-hidden="true"></span>
-
-          <!-- Glowing Red Injury Bump & Anime Cross-Scratch Overlay -->
-          <div class="char-red-mark" id="charRedMark" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="20" cy="20" r="11" fill="rgba(239, 68, 68, 0.35)"/>
-              <circle cx="20" cy="20" r="5.5" fill="rgba(239, 68, 68, 0.72)"/>
-              <path d="M10 13 L29 27 M28 11 L12 28" stroke="#FCA5A5" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M10 13 L29 27 M28 11 L12 28" stroke="#EF4444" stroke-width="1.3" stroke-linecap="round"/>
-            </svg>
-          </div>
-
-          <!-- Frosted-Glass Reaction Pill ("B-B-Brrr! Hey!!" or "Ouch! Hey!! 💢") -->
-          <div class="char-anger-bubble" id="charReactionBubble" aria-hidden="true">
-            <span class="anger-text" id="charReactionText">B-B-Brrr! Hey!!</span>
-          </div>
-        </div>
-
-        <!-- 60fps Interactive Particle-Animated Bonfire Canvas -->
-        <canvas id="bonfireCanvas" class="bonfire-canvas" aria-hidden="true"></canvas>
-
-        <!-- Cozy Mother Dog & Puppy Warming on the Right Side of the Bonfire -->
-        <div class="winter-dogs-wrap" id="winterDogsWrap" aria-hidden="true">
-          <img
-            src="dogs.png"
-            alt="Cozy Mother Dog and Puppy"
-            class="winter-dogs-img"
-            onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.style.display='block';}"
-          >
-          <!-- Detailed Inline SVG Fallback (Mother Golden Dog Curled with Puppy) -->
-          <svg class="winter-dogs-svg" viewBox="0 0 150 105" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
-            <defs>
-              <linearGradient id="motherFurGrad" x1="0%" y1="30%" x2="100%" y2="85%">
-                <stop offset="0%" stop-color="#FDBA74"/>
-                <stop offset="28%" stop-color="#D97706"/>
-                <stop offset="72%" stop-color="#B45309"/>
-                <stop offset="100%" stop-color="#78350F"/>
-              </linearGradient>
-              <linearGradient id="puppyFurGrad" x1="0%" y1="20%" x2="100%" y2="90%">
-                <stop offset="0%" stop-color="#FEF3C7"/>
-                <stop offset="45%" stop-color="#FDE68A"/>
-                <stop offset="100%" stop-color="#D97706"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Soft Ground Shadow Beneath Dogs -->
-            <ellipse cx="78" cy="96" rx="58" ry="8" fill="rgba(2, 6, 23, 0.65)"/>
-
-            <!-- Gently Wagging Mother Tail (Right) -->
-            <path class="dog-tail" d="M122 83 Q141 78 144 65 Q134 67 125 75 Z" fill="#B45309" stroke="#78350F" stroke-width="1"/>
-
-            <!-- Mother Dog Body Curled Around Puppy (Warm Fire Rim on Left Facing Flames) -->
-            <g class="mother-dog-body">
-              <path d="M36 93 Q30 62 56 48 Q88 38 118 56 Q136 70 124 91 Q95 97 36 93 Z" fill="url(#motherFurGrad)"/>
-              <!-- Cream Belly & Chest Highlight Facing Fire -->
-              <path d="M35 84 Q34 65 49 56 Q55 68 48 86 Z" fill="#FDE68A" opacity="0.82"/>
-              <!-- Warm Orange Firelight Rim Along Left Silhouette -->
-              <path d="M35 88 Q31 64 52 50" stroke="#FB923C" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
-
-              <!-- Mother Head Resting Calmly Facing Left Toward Flames -->
-              <g class="mother-dog-head">
-                <ellipse cx="44" cy="48" rx="18" ry="15" fill="#D97706"/>
-                <!-- Snout & Muzzle Facing Left -->
-                <path d="M30 46 Q19 48 20 55 Q24 60 36 58 Z" fill="#FDE68A"/>
-                <ellipse cx="21" cy="51" rx="2.7" ry="2" fill="#1E293B"/>
-                <!-- Warm Firelight Catchlight on Muzzle & Cheek -->
-                <path d="M21 49 Q26 45 36 41" stroke="#FDE047" stroke-opacity="0.72" stroke-width="1.2" stroke-linecap="round"/>
-                <!-- Closed Peaceful Eye & Gentle Brow -->
-                <path d="M34 45 Q38 48 42 45" stroke="#451A03" stroke-width="1.7" stroke-linecap="round"/>
-                <!-- Floppy Soft Ear -->
-                <path d="M47 39 Q59 42 57 59 Q50 63 45 55 Z" fill="#92400E" stroke="#78350F" stroke-width="0.9"/>
-              </g>
-
-              <!-- Protective Front Paw Stretched Toward Fire -->
-              <path d="M27 88 Q36 82 50 86 Q53 93 42 95 L26 94 Z" fill="#F59E0B" stroke="#FB923C" stroke-opacity="0.75" stroke-width="1.1"/>
-              <path d="M31 94 L31 90 M36 94 L36 90" stroke="#78350F" stroke-width="0.9" stroke-linecap="round"/>
-            </g>
-
-            <!-- Cozy Little Puppy Curled Snugly Inside Mother's Warm Embrace -->
-            <g class="puppy-dog">
-              <!-- Fluffy Puppy Body -->
-              <path d="M52 93 Q50 75 66 72 Q84 71 88 85 Q87 94 52 93 Z" fill="url(#puppyFurGrad)"/>
-              <path d="M53 89 Q53 77 65 73" stroke="#FB923C" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
-              <!-- Tiny Puppy Tail -->
-              <path d="M86 85 Q95 80 96 74 Q91 75 86 80 Z" fill="#F59E0B"/>
-              <!-- Cute Puppy Head Facing Left -->
-              <circle cx="58" cy="72" r="10.5" fill="#FDE68A"/>
-              <ellipse cx="48.5" cy="74.5" rx="4.2" ry="3.2" fill="#FEF3C7"/>
-              <ellipse cx="46" cy="73.5" rx="1.8" ry="1.3" fill="#1E293B"/>
-              <!-- Puppy Blinking / Cozy Eyes -->
-              <path class="puppy-eye" d="M51 70.5 Q53.5 72.5 56 70.5" stroke="#451A03" stroke-width="1.4" stroke-linecap="round"/>
-              <!-- Floppy Golden Puppy Ear -->
-              <path d="M61 65 Q69 68 67 79 Q62 81 59 75 Z" fill="#B45309"/>
-              <!-- Tiny Puppy Paw -->
-              <ellipse cx="49" cy="91" rx="5.5" ry="3" fill="#FEF3C7" stroke="#FB923C" stroke-opacity="0.65" stroke-width="0.9"/>
-            </g>
-          </svg>
-        </div>
-      </div>
-
       <!-- Subtle Scroll Down Indicator -->
-      <a href="#worked-with" class="scroll-hint" aria-label="Scroll to Worked With">
+      <a href="#worked-with-section" class="scroll-hint" aria-label="Scroll to Worked With">
         <span class="hint-text">EXPLORE</span>
         <i class="fa-solid fa-chevron-down hint-arrow"></i>
       </a>
     </section>
 
     <!-- -----------------------------------------------------------------------
-         SECTION 2: 'WORKED WITH' OVERLAPPING TILTED CARD DECK (bg2.mp4 + fallback)
+         LOWER MIDNIGHT ARCTIC STAGE (#070B14 — NO BACKGROUND VIDEOS)
          ----------------------------------------------------------------------- -->
-    <section class="snap-section section-worked" id="worked-with">
-      <!-- Full-screen Background Video (bg2.mp4) with Dark-Warm Gradient Fallback -->
-      <div class="video-bg-wrap">
-        <video class="bg-video fallback-capable" autoplay muted loop playsinline webkit-playsinline preload="metadata">
-          <source src="bg2.mp4" type="video/mp4">
-        </video>
-        <div class="video-overlay overlay-medium"></div>
-      </div>
+    <div class="arctic-lower-stage">
 
-      <!-- Section Content -->
-      <div class="section-content">
-        <div class="section-header rack-reveal">
-          <h2 class="section-title">Worked With</h2>
-          <p class="section-subtitle">Collaborated with top creators to craft high-retention content</p>
-        </div>
+      <!-- SECTION 2: OVERLAPPING ROUNDED PANEL + "WORKED WITH" 3x2 SQUARE GRID -->
+      <section class="worked-with-section" id="worked-with-section">
+        <div class="worked-with-frame rack-reveal">
+          <!-- Glowing L-Shaped Ice-Cyan Corner Brackets -->
+          <span class="corner-bracket bracket-tl" aria-hidden="true"></span>
+          <span class="corner-bracket bracket-tr" aria-hidden="true"></span>
+          <span class="corner-bracket bracket-bl" aria-hidden="true"></span>
+          <span class="corner-bracket bracket-br" aria-hidden="true"></span>
 
-        <!-- Overlapping Tilted Card Deck (6 Square Creator Cards) -->
-        <div class="card-deck-container rack-reveal">
-          <div class="card-deck" id="cardDeck">
+          <h2 class="worked-with-heading">Worked With</h2>
 
-            <!-- 
-              ===================================================================
-              [CREATOR CARD 1]
-              Update image: replace avatar1.jpg (or drop avatar1.jpg into folder)
-              Update info: Name, handle, subscriber count, and channel URL
-              ===================================================================
-            -->
-            <article class="creator-card tilt-1" tabindex="0">
-              <div class="card-inner">
-                <!-- Creator Photo (with fallback styling) -->
-                <div class="creator-photo-box">
-                  <img src="avatar1.jpg" alt="Alex Rivers" class="creator-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                  <div class="creator-img-fallback fallback-gradient-1">
-                    <span class="fallback-initial">AR</span>
-                  </div>
-                </div>
-
-                <!-- Hover / Tap Pop-up Reveal Overlay -->
-                <div class="creator-reveal">
-                  <div class="reveal-avatar-mini">
-                    <span class="mini-initial">AR</span>
-                  </div>
-                  <h3 class="creator-name">Alex Rivers</h3>
-                  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="creator-handle">@alexrivers</a>
-                  <span class="sub-badge">
-                    <i class="fa-brands fa-youtube"></i> 2.4M Subscribers
-                  </span>
-                </div>
+          <!-- Single-Row 3-Column Grid of Clickable YouTube Channel Cards -->
+          <div class="worked-with-grid">
+            <!-- Card 1 -->
+            <a href="https://www.youtube.com/@OPGamerBlox" target="_blank" rel="noopener noreferrer" class="creator-card" aria-label="Channel 1 Name (@Channel1Handle) on YouTube">
+              <img src="avatar1.jpg" alt="Channel 1 Name Avatar" class="creator-full-img" loading="lazy">
+              <div class="creator-fallback-bg" aria-hidden="true">
+                <span class="worked-fallback-sheen"></span>
+                <span class="worked-fallback-icon"><i class="fa-brands fa-youtube"></i></span>
               </div>
-            </article>
 
-            <!-- 
-              ===================================================================
-              [CREATOR CARD 2]
-              ===================================================================
-            -->
-            <article class="creator-card tilt-2" tabindex="0">
-              <div class="card-inner">
-                <div class="creator-photo-box">
-                  <img src="avatar2.jpg" alt="Kyoto Vlogs" class="creator-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                  <div class="creator-img-fallback fallback-gradient-2">
-                    <span class="fallback-initial">KV</span>
-                  </div>
+              <div class="creator-hover-overlay">
+                <div class="creator-mini-avatar">
+                  <img src="avatar1.jpg" alt="Channel 1 Name" class="creator-mini-avatar-img" loading="lazy">
+                  <span class="creator-mini-fallback" aria-hidden="true"><i class="fa-brands fa-youtube"></i></span>
                 </div>
-
-                <div class="creator-reveal">
-                  <div class="reveal-avatar-mini">
-                    <span class="mini-initial">KV</span>
-                  </div>
-                  <h3 class="creator-name">Kyoto Vlogs</h3>
-                  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="creator-handle">@kyotovlogs</a>
-                  <span class="sub-badge">
-                    <i class="fa-brands fa-youtube"></i> 1.8M Subscribers
-                  </span>
-                </div>
+                <span class="creator-name">Channel 1 Name</span>
+                <span class="creator-handle">@Channel1Handle</span>
+                <span class="creator-stats-badge"><i class="fa-brands fa-youtube" aria-hidden="true"></i> 100K Subscribers &bull; 250 videos</span>
               </div>
-            </article>
+            </a>
 
-            <!-- 
-              ===================================================================
-              [CREATOR CARD 3]
-              ===================================================================
-            -->
-            <article class="creator-card tilt-3" tabindex="0">
-              <div class="card-inner">
-                <div class="creator-photo-box">
-                  <img src="avatar3.jpg" alt="Liam Vance" class="creator-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                  <div class="creator-img-fallback fallback-gradient-3">
-                    <span class="fallback-initial">LV</span>
-                  </div>
-                </div>
-
-                <div class="creator-reveal">
-                  <div class="reveal-avatar-mini">
-                    <span class="mini-initial">LV</span>
-                  </div>
-                  <h3 class="creator-name">Liam Vance</h3>
-                  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="creator-handle">@liamvance</a>
-                  <span class="sub-badge">
-                    <i class="fa-brands fa-youtube"></i> 950K Subscribers
-                  </span>
-                </div>
+            <!-- Card 2 -->
+            <a href="https://www.youtube.com/@LitFleet" target="_blank" rel="noopener noreferrer" class="creator-card" aria-label="Channel 2 Name (@Channel2Handle) on YouTube">
+              <img src="avatar2.jpg" alt="Channel 2 Name Avatar" class="creator-full-img" loading="lazy">
+              <div class="creator-fallback-bg" aria-hidden="true">
+                <span class="worked-fallback-sheen"></span>
+                <span class="worked-fallback-icon"><i class="fa-brands fa-youtube"></i></span>
               </div>
-            </article>
 
-            <!-- 
-              ===================================================================
-              [CREATOR CARD 4]
-              ===================================================================
-            -->
-            <article class="creator-card tilt-4" tabindex="0">
-              <div class="card-inner">
-                <div class="creator-photo-box">
-                  <img src="avatar4.jpg" alt="Nexus Gaming" class="creator-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                  <div class="creator-img-fallback fallback-gradient-4">
-                    <span class="fallback-initial">NG</span>
-                  </div>
+              <div class="creator-hover-overlay">
+                <div class="creator-mini-avatar">
+                  <img src="avatar2.jpg" alt="Channel 2 Name" class="creator-mini-avatar-img" loading="lazy">
+                  <span class="creator-mini-fallback" aria-hidden="true"><i class="fa-brands fa-youtube"></i></span>
                 </div>
-
-                <div class="creator-reveal">
-                  <div class="reveal-avatar-mini">
-                    <span class="mini-initial">NG</span>
-                  </div>
-                  <h3 class="creator-name">Nexus Gaming</h3>
-                  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="creator-handle">@nexusgaming</a>
-                  <span class="sub-badge">
-                    <i class="fa-brands fa-youtube"></i> 3.2M Subscribers
-                  </span>
-                </div>
+                <span class="creator-name">Channel 2 Name</span>
+                <span class="creator-handle">@Channel2Handle</span>
+                <span class="creator-stats-badge"><i class="fa-brands fa-youtube" aria-hidden="true"></i> 50K Subscribers &bull; 120 videos</span>
               </div>
-            </article>
+            </a>
 
-            <!-- 
-              ===================================================================
-              [CREATOR CARD 5]
-              ===================================================================
-            -->
-            <article class="creator-card tilt-5" tabindex="0">
-              <div class="card-inner">
-                <div class="creator-photo-box">
-                  <img src="avatar5.jpg" alt="Sarah Chen" class="creator-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                  <div class="creator-img-fallback fallback-gradient-5">
-                    <span class="fallback-initial">SC</span>
-                  </div>
-                </div>
-
-                <div class="creator-reveal">
-                  <div class="reveal-avatar-mini">
-                    <span class="mini-initial">SC</span>
-                  </div>
-                  <h3 class="creator-name">Sarah Chen</h3>
-                  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="creator-handle">@sarahchen</a>
-                  <span class="sub-badge">
-                    <i class="fa-brands fa-youtube"></i> 1.2M Subscribers
-                  </span>
-                </div>
+            <!-- Card 3 -->
+            <a href="https://www.youtube.com/@imbixu" target="_blank" rel="noopener noreferrer" class="creator-card" aria-label="Channel 3 Name (@Channel3Handle) on YouTube">
+              <img src="avatar3.jpg" alt="Channel 3 Name Avatar" class="creator-full-img" loading="lazy">
+              <div class="creator-fallback-bg" aria-hidden="true">
+                <span class="worked-fallback-sheen"></span>
+                <span class="worked-fallback-icon"><i class="fa-brands fa-youtube"></i></span>
               </div>
-            </article>
 
-            <!-- 
-              ===================================================================
-              [CREATOR CARD 6]
-              ===================================================================
-            -->
-            <article class="creator-card tilt-6" tabindex="0">
-              <div class="card-inner">
-                <div class="creator-photo-box">
-                  <img src="avatar6.jpg" alt="Dmitri Beats" class="creator-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                  <div class="creator-img-fallback fallback-gradient-6">
-                    <span class="fallback-initial">DB</span>
-                  </div>
+              <div class="creator-hover-overlay">
+                <div class="creator-mini-avatar">
+                  <img src="avatar3.jpg" alt="Channel 3 Name" class="creator-mini-avatar-img" loading="lazy">
+                  <span class="creator-mini-fallback" aria-hidden="true"><i class="fa-brands fa-youtube"></i></span>
                 </div>
-
-                <div class="creator-reveal">
-                  <div class="reveal-avatar-mini">
-                    <span class="mini-initial">DB</span>
-                  </div>
-                  <h3 class="creator-name">Dmitri Beats</h3>
-                  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="creator-handle">@dmitribeats</a>
-                  <span class="sub-badge">
-                    <i class="fa-brands fa-youtube"></i> 820K Subscribers
-                  </span>
-                </div>
+                <span class="creator-name">Channel 3 Name</span>
+                <span class="creator-handle">@Channel3Handle</span>
+                <span class="creator-stats-badge"><i class="fa-brands fa-youtube" aria-hidden="true"></i> 25K Subscribers &bull; 80 videos</span>
               </div>
-            </article>
-
+            </a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- -----------------------------------------------------------------------
-         SECTION 3: CONTACT & CLIENT RATINGS POSTER (bg3.mp4 + fallback)
-         ----------------------------------------------------------------------- -->
-    <section class="snap-section section-contact" id="contact">
-      <!-- Full-screen Background Video (bg3.mp4) with Dark-Warm Gradient Fallback -->
-      <div class="video-bg-wrap">
-        <video class="bg-video fallback-capable" autoplay muted loop playsinline webkit-playsinline preload="metadata">
-          <source src="bg3.mp4" type="video/mp4">
-        </video>
-        <div class="video-overlay overlay-medium"></div>
-      </div>
+      <!-- SECTION 3: SECOND ROUNDED PANEL — "FEATURED VIDEOS" 3x2 THUMBNAIL GRID -->
+      <section class="featured-videos-section rack-reveal" id="featured-videos-section">
+        <h2 class="featured-videos-heading">Featured <span>Videos</span></h2>
+
+        <div class="featured-videos-grid">
+          <button type="button" class="featured-video-card" data-video-title="Edit #01" aria-label="Watch Featured Edit #01">
+            <img src="thumb1.jpg" alt="Edit #01 Thumbnail" class="featured-thumb-img" loading="lazy">
+            <div class="featured-fallback-preview" aria-hidden="true">
+              <span class="featured-frost-sheen"></span>
+              <span class="featured-fallback-label">Edit #01</span>
+            </div>
+            <span class="featured-play-overlay" aria-hidden="true">
+              <span class="featured-play-circle"><i class="fa-solid fa-play"></i></span>
+            </span>
+          </button>
+
+          <button type="button" class="featured-video-card" data-video-title="Edit #02" aria-label="Watch Featured Edit #02">
+            <img src="thumb2.jpg" alt="Edit #02 Thumbnail" class="featured-thumb-img" loading="lazy">
+            <div class="featured-fallback-preview" aria-hidden="true">
+              <span class="featured-frost-sheen"></span>
+              <span class="featured-fallback-label">Edit #02</span>
+            </div>
+            <span class="featured-play-overlay" aria-hidden="true">
+              <span class="featured-play-circle"><i class="fa-solid fa-play"></i></span>
+            </span>
+          </button>
+
+          <button type="button" class="featured-video-card" data-video-title="Edit #03" aria-label="Watch Featured Edit #03">
+            <img src="thumb3.jpg" alt="Edit #03 Thumbnail" class="featured-thumb-img" loading="lazy">
+            <div class="featured-fallback-preview" aria-hidden="true">
+              <span class="featured-frost-sheen"></span>
+              <span class="featured-fallback-label">Edit #03</span>
+            </div>
+            <span class="featured-play-overlay" aria-hidden="true">
+              <span class="featured-play-circle"><i class="fa-solid fa-play"></i></span>
+            </span>
+          </button>
+
+          <button type="button" class="featured-video-card" data-video-title="Edit #04" aria-label="Watch Featured Edit #04">
+            <img src="thumb4.jpg" alt="Edit #04 Thumbnail" class="featured-thumb-img" loading="lazy">
+            <div class="featured-fallback-preview" aria-hidden="true">
+              <span class="featured-frost-sheen"></span>
+              <span class="featured-fallback-label">Edit #04</span>
+            </div>
+            <span class="featured-play-overlay" aria-hidden="true">
+              <span class="featured-play-circle"><i class="fa-solid fa-play"></i></span>
+            </span>
+          </button>
+
+          <button type="button" class="featured-video-card" data-video-title="Edit #05" aria-label="Watch Featured Edit #05">
+            <img src="thumb5.jpg" alt="Edit #05 Thumbnail" class="featured-thumb-img" loading="lazy">
+            <div class="featured-fallback-preview" aria-hidden="true">
+              <span class="featured-frost-sheen"></span>
+              <span class="featured-fallback-label">Edit #05</span>
+            </div>
+            <span class="featured-play-overlay" aria-hidden="true">
+              <span class="featured-play-circle"><i class="fa-solid fa-play"></i></span>
+            </span>
+          </button>
+
+          <button type="button" class="featured-video-card" data-video-title="Edit #06" aria-label="Watch Featured Edit #06">
+            <img src="thumb6.jpg" alt="Edit #06 Thumbnail" class="featured-thumb-img" loading="lazy">
+            <div class="featured-fallback-preview" aria-hidden="true">
+              <span class="featured-frost-sheen"></span>
+              <span class="featured-fallback-label">Edit #06</span>
+            </div>
+            <span class="featured-play-overlay" aria-hidden="true">
+              <span class="featured-play-circle"><i class="fa-solid fa-play"></i></span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- -----------------------------------------------------------------------
+           SECTION 4: CONTACT & PACKAGES (Midnight Arctic #070B14 — No Bg Video)
+           ----------------------------------------------------------------------- -->
+      <section class="snap-section section-contact" id="contact">
 
       <!-- Section Content: Two Balanced Minimal Columns -->
       <div class="section-content">
@@ -686,7 +519,8 @@
 
         </div>
       </div>
-    </section>
+      </section>
+    </div>
 
   </main>
 
@@ -817,7 +651,7 @@
   <!-- Hidden Background Music Player (Preload & Loop) -->
   <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
 
-  <!-- Hardware-Accelerated Winter Snowfall & Click Ice-Crack Canvas Overlay -->
+  <!-- Hardware-Accelerated Gentle Winter Snowfall Canvas Overlay -->
   <canvas id="winterFxCanvas" aria-hidden="true"></canvas>
 
   <!-- Script -->
