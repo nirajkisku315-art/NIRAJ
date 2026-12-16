@@ -126,8 +126,7 @@
     });
   }
 
-  attachCleanImageFallback('.creator-full-img', '.creator-card');
-  attachCleanImageFallback('.creator-mini-avatar-img', '.creator-mini-avatar');
+  attachCleanImageFallback('.polaroid-avatar-img', '.polaroid-photo-window');
   attachCleanImageFallback('.featured-thumb-img', '.featured-video-card');
 
 
@@ -751,7 +750,7 @@
     let hoveredInteractive = false;
     let lastStateKey = '';
 
-    const INTERACTIVE_SELECTOR = 'a, button, .creator-card, .featured-video-card, .package-card, .contact-btn, .dot-btn';
+    const INTERACTIVE_SELECTOR = 'a, button, .polaroid-card, .featured-video-card, .package-card, .contact-btn, .dot-btn';
 
     function setCursorMode(mode, labelText) {
       const nextKey = `${mode}:${labelText}`;
@@ -844,10 +843,6 @@
      ---------------------------------------------------------------------------- */
   function initCardTiltAndGlare() {
     const tiltPairs = [];
-
-    document.querySelectorAll('.creator-card').forEach((card) => {
-      tiltPairs.push({ trigger: card, target: card, maxTilt: 0 });
-    });
 
     document.querySelectorAll('.package-card').forEach((card) => {
       tiltPairs.push({ trigger: card, target: card, maxTilt: 6 });

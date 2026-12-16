@@ -878,7 +878,7 @@ html, body {
 }
 
 /* --------------------------------------------------------------------------
-   SECTION 2: OVERLAPPING ROUNDED PANEL + "WORKED WITH" 3x2 SQUARE GRID
+   SECTION 2: OVERLAPPING ROUNDED PANEL + HANGING POLAROID ROPE SHOWCASE
    -------------------------------------------------------------------------- */
 .worked-with-section {
   position: relative;
@@ -887,68 +887,13 @@ html, body {
   background: #070B14;
   border-top: 1px solid rgba(125, 211, 252, 0.25);
   border-radius: 28px 28px 0 0;
-  padding: 64px 20px;
+  padding: 64px 20px 76px;
 }
 
-.worked-with-frame {
+.polaroid-showcase {
   position: relative;
-  max-width: 680px;
+  max-width: 780px;
   margin: 0 auto;
-  background: rgba(12, 20, 36, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  border-radius: 22px;
-  padding: 36px 32px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 24px 56px rgba(0, 0, 0, 0.58),
-    0 0 36px rgba(14, 165, 233, 0.12);
-}
-
-/* Glowing L-Shaped Ice-Cyan Corner Brackets on All 4 Corners */
-.corner-bracket {
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  pointer-events: none;
-  z-index: 4;
-  border-color: rgba(125, 211, 252, 0.92);
-  border-style: solid;
-  border-width: 0;
-  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.78));
-}
-
-.bracket-tl {
-  top: 12px;
-  left: 12px;
-  border-top-width: 2px;
-  border-left-width: 2px;
-  border-top-left-radius: 8px;
-}
-
-.bracket-tr {
-  top: 12px;
-  right: 12px;
-  border-top-width: 2px;
-  border-right-width: 2px;
-  border-top-right-radius: 8px;
-}
-
-.bracket-bl {
-  bottom: 12px;
-  left: 12px;
-  border-bottom-width: 2px;
-  border-left-width: 2px;
-  border-bottom-left-radius: 8px;
-}
-
-.bracket-br {
-  bottom: 12px;
-  right: 12px;
-  border-bottom-width: 2px;
-  border-right-width: 2px;
-  border-bottom-right-radius: 8px;
 }
 
 .worked-with-heading {
@@ -957,7 +902,7 @@ html, body {
   font-weight: 800;
   letter-spacing: -0.01em;
   text-align: center;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
   background: linear-gradient(180deg, #ffffff 18%, #7dd3fc 95%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -965,56 +910,185 @@ html, body {
   filter: drop-shadow(0 4px 18px rgba(56, 189, 248, 0.25));
 }
 
-.worked-with-grid {
+.polaroid-clothesline {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  padding-top: 28px;
+}
+
+#worked-with-section .polaroid-rope-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+  transform-origin: center top;
+  animation: ropeBreeze 4.2s ease-in-out infinite !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+@keyframes ropeBreeze {
+  0%, 50%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  25% {
+    transform: translateY(1.6px) scaleY(1.06);
+  }
+  75% {
+    transform: translateY(-1.2px) scaleY(0.96);
+  }
+}
+
+.polaroid-row {
+  position: relative;
+  z-index: 4;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  max-width: 680px;
+  gap: 28px;
+  max-width: 780px;
   margin: 0 auto;
+  align-items: start;
 }
 
-.creator-card {
+.polaroid-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Match each Polaroid's vertical offset to the sagging rope curve (y=32px sides, y=45px center) */
+.polaroid-slot-1,
+.polaroid-slot-3 {
+  margin-top: 4px;
+}
+
+.polaroid-slot-2 {
+  margin-top: 17px;
+}
+
+.polaroid-card {
   position: relative;
   display: block;
+  width: 100%;
+  max-width: 218px;
   text-decoration: none;
-  color: inherit;
-  aspect-ratio: 1 / 1;
-  border-radius: 16px;
-  overflow: hidden;
+  color: #0f172a;
+  background: linear-gradient(170deg, #f8fafc 0%, #f1f5f9 65%, #e2e8f0 100%);
+  padding: 10px 10px 34px 10px;
+  border-radius: 4px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+  transform-origin: 50% -14px;
   cursor: pointer;
-  border: 1px solid rgba(125, 211, 252, 0.22);
-  background: linear-gradient(145deg, rgba(16, 29, 52, 0.94), rgba(7, 11, 20, 0.98));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 26px rgba(0, 0, 0, 0.45);
-  transition: transform 0.35s var(--ease-smooth), border-color 0.3s ease, box-shadow 0.3s ease;
+  z-index: 4;
+  will-change: transform;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+  transition: scale 0.35s var(--ease-spring), translate 0.35s var(--ease-spring), box-shadow 0.35s ease;
 }
 
-.creator-full-img {
+.polaroid-slot:nth-child(1) .polaroid-card,
+.polaroid-card-1 {
+  animation: windSway1 3.8s ease-in-out infinite !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+.polaroid-slot:nth-child(2) .polaroid-card,
+.polaroid-card-2 {
+  animation: windSway2 4.3s ease-in-out -1.2s infinite !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+.polaroid-slot:nth-child(3) .polaroid-card,
+.polaroid-card-3 {
+  animation: windSway3 4.0s ease-in-out -0.6s infinite !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+@keyframes windSway1 {
+  0%   { transform: rotate(-4deg); }
+  25%  { transform: rotate(-7deg); }
+  50%  { transform: rotate(-4deg); }
+  75%  { transform: rotate(-1deg); }
+  100% { transform: rotate(-4deg); }
+}
+
+@keyframes windSway2 {
+  0%   { transform: rotate(0.75deg); }
+  25%  { transform: rotate(4deg); }
+  50%  { transform: rotate(0.75deg); }
+  75%  { transform: rotate(-2.5deg); }
+  100% { transform: rotate(0.75deg); }
+}
+
+@keyframes windSway3 {
+  0%   { transform: rotate(5deg); }
+  25%  { transform: rotate(8deg); }
+  50%  { transform: rotate(5deg); }
+  75%  { transform: rotate(2deg); }
+  100% { transform: rotate(5deg); }
+}
+
+.wooden-clothespin {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 40px;
+  z-index: 8;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+}
+
+.wooden-clothespin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.polaroid-photo-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 2px;
+  background: linear-gradient(155deg, rgba(16, 28, 52, 0.96) 0%, rgba(7, 11, 20, 0.99) 100%);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.polaroid-avatar-img {
   position: relative;
   z-index: 2;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s var(--ease-smooth), filter 0.35s ease;
+  transition: transform 0.45s var(--ease-smooth);
 }
 
-.creator-card.is-fallback .creator-full-img {
+.polaroid-photo-window.is-fallback .polaroid-avatar-img {
   display: none;
 }
 
-.creator-fallback-bg {
+.polaroid-fallback {
   position: absolute;
   inset: 0;
   z-index: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem;
   background:
     radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.16), transparent 62%),
     linear-gradient(155deg, rgba(16, 28, 52, 0.95) 0%, rgba(7, 11, 20, 0.98) 100%);
-  transition: transform 0.45s var(--ease-smooth);
 }
 
 .worked-fallback-sheen {
@@ -1027,8 +1101,8 @@ html, body {
 }
 
 .worked-fallback-icon {
-  width: 50px;
-  height: 50px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1036,142 +1110,99 @@ html, body {
   background: rgba(56, 189, 248, 0.12);
   border: 1px solid rgba(125, 211, 252, 0.35);
   color: #bae6fd;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.25s ease;
 }
 
-/* Hover-Reveal Dark Frosted Overlay: Circular Avatar, Name, @Handle & Stats Badge */
-.creator-hover-overlay {
+.polaroid-chin {
   position: absolute;
-  inset: 0;
-  z-index: 4;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 34px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 12px 10px;
-  background: rgba(7, 11, 20, 0.84);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.32s var(--ease-smooth), transform 0.32s var(--ease-smooth);
 }
 
-.creator-mini-avatar {
-  position: relative;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 2px solid rgba(125, 211, 252, 0.78);
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.38);
-  background: rgba(16, 28, 52, 0.95);
-  margin-bottom: 8px;
-  flex-shrink: 0;
-}
-
-.creator-mini-avatar-img {
-  position: relative;
-  z-index: 2;
+.polaroid-handle {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.creator-mini-avatar.is-fallback .creator-mini-avatar-img {
-  display: none;
-}
-
-.creator-mini-fallback {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #7dd3fc;
-  font-size: 0.95rem;
-}
-
-.creator-name {
-  max-width: 100%;
   font-family: var(--font-heading);
-  font-size: 0.88rem;
-  font-weight: 800;
-  line-height: 1.2;
-  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.creator-handle {
-  max-width: 100%;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #7dd3fc;
-  margin-top: 2px;
-  margin-bottom: 8px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.creator-stats-badge {
+/* Floating Frosted Tooltip Pill Below Hovered Polaroid */
+.polaroid-tooltip {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  z-index: 20;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  max-width: 100%;
-  padding: 4px 8px;
+  gap: 0.42rem;
+  padding: 7px 13px;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.14);
-  border: 1px solid rgba(125, 211, 252, 0.36);
+  background: rgba(7, 11, 20, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(125, 211, 252, 0.48);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6), 0 0 18px rgba(56, 189, 248, 0.25);
   color: #e0f2fe;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.25;
-  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.28s var(--ease-smooth);
 }
 
-.creator-stats-badge i {
+.polaroid-tooltip i {
   color: #38bdf8;
-  font-size: 0.68rem;
-  flex-shrink: 0;
+  font-size: 0.82rem;
 }
 
-.creator-card:hover,
-.creator-card:focus-visible {
-  border-color: rgba(56, 189, 248, 0.84);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 14px 32px rgba(2, 132, 199, 0.28),
-    0 0 24px rgba(56, 189, 248, 0.32);
+.polaroid-tooltip strong {
+  color: #ffffff;
+  font-weight: 700;
 }
 
-.creator-card:hover .creator-hover-overlay,
-.creator-card:focus-visible .creator-hover-overlay {
-  opacity: 1;
-  transform: translateY(0);
+.polaroid-slot:hover {
+  z-index: 20;
 }
 
-.creator-card:hover .creator-full-img,
-.creator-card:hover .creator-fallback-bg,
-.creator-card:focus-visible .creator-full-img,
-.creator-card:focus-visible .creator-fallback-bg {
-  transform: scale(1.08);
-}
-
-@media (hover: none), (pointer: coarse) {
-  .creator-hover-overlay {
-    opacity: 1;
-    transform: none;
+@media (hover: hover) and (pointer: fine) {
+  .polaroid-slot:hover .polaroid-card,
+  .polaroid-card:hover {
+    scale: 1.07;
+    translate: 0 -6px;
+    z-index: 20;
+    box-shadow: 0 22px 45px rgba(56, 189, 248, 0.35);
   }
+}
+
+.polaroid-card:focus-visible {
+  scale: 1.07;
+  translate: 0 -6px;
+  z-index: 20;
+  box-shadow: 0 22px 45px rgba(56, 189, 248, 0.35);
+}
+
+.polaroid-slot:hover .polaroid-tooltip,
+.polaroid-card:focus-visible + .polaroid-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.polaroid-card:hover .polaroid-avatar-img {
+  transform: scale(1.04);
 }
 
 /* --------------------------------------------------------------------------
@@ -2135,11 +2166,7 @@ html, body {
 
   /* Section 2 & 3: Worked With & Featured Videos on Mobile */
   .worked-with-section {
-    padding: 48px 14px;
-  }
-  .worked-with-frame {
-    padding: 28px 16px;
-    border-radius: 18px;
+    padding: 48px 14px 60px;
   }
   .featured-videos-section {
     max-width: calc(100% - 28px);
@@ -2411,7 +2438,6 @@ html, body {
 }
 
 /* 2. Card Holographic Border Glare & 3D Perspective Tilt Spotlight */
-.creator-card::before,
 .package-card::before,
 .panel-box::before {
   content: '';
@@ -2432,7 +2458,6 @@ html, body {
   z-index: 3;
 }
 
-.creator-card::after,
 .package-card::after,
 .panel-box::after {
   content: '';
@@ -2457,10 +2482,6 @@ html, body {
   z-index: 4;
 }
 
-.creator-card:hover::before,
-.creator-card.is-tilting::before,
-.creator-card:hover::after,
-.creator-card.is-tilting::after,
 .package-card:hover::before,
 .package-card.is-tilting::before,
 .package-card:hover::after,
@@ -2641,14 +2662,10 @@ html, body {
 
   /* Worked With, Featured Videos, Editing Packages, Let's Work on Mobile */
   .worked-with-section {
-    padding: 52px 16px;
-  }
-  .worked-with-frame {
-    padding: 28px 18px;
-    border-radius: 18px;
+    padding: 52px 14px 64px;
   }
   .worked-with-heading {
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.25rem;
   }
   .featured-videos-section {
     max-width: calc(100% - 32px);
@@ -2711,9 +2728,65 @@ html, body {
 }
 
 @media (max-width: 640px) {
-  .worked-with-grid {
-    grid-template-columns: 1fr;
-    max-width: 260px;
-    margin: 0 auto;
+  .polaroid-clothesline {
+    padding-top: 18px;
+  }
+  .polaroid-rope-svg {
+    height: 62px;
+  }
+  .polaroid-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 100%;
+  }
+  .polaroid-slot-1,
+  .polaroid-slot-3 {
+    margin-top: 4px;
+  }
+  .polaroid-slot-2 {
+    margin-top: 12px;
+  }
+  .polaroid-card {
+    padding: 5px 5px 22px 5px;
+    border-radius: 3px;
+  }
+  .wooden-clothespin {
+    top: -14px;
+    width: 13px;
+    height: 26px;
+  }
+  .worked-fallback-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+  }
+  .polaroid-chin {
+    left: 5px;
+    right: 5px;
+    height: 22px;
+  }
+  .polaroid-handle {
+    font-size: 0.56rem;
+  }
+  .polaroid-tooltip {
+    font-size: 0.62rem;
+    padding: 5px 9px;
+  }
+  .polaroid-slot-1 .polaroid-tooltip {
+    left: 0;
+    transform: translateX(0) translateY(6px);
+  }
+  .polaroid-slot-1:hover .polaroid-tooltip,
+  .polaroid-slot-1 .polaroid-card:focus-visible + .polaroid-tooltip {
+    transform: translateX(0) translateY(0);
+  }
+  .polaroid-slot-3 .polaroid-tooltip {
+    left: auto;
+    right: 0;
+    transform: translateX(0) translateY(6px);
+  }
+  .polaroid-slot-3:hover .polaroid-tooltip,
+  .polaroid-slot-3 .polaroid-card:focus-visible + .polaroid-tooltip {
+    transform: translateX(0) translateY(0);
   }
 }
