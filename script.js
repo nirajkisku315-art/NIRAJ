@@ -14,7 +14,7 @@
 
   // Cached DOM Elements
   const scrollContainer = document.getElementById('scrollContainer');
-  const trackedSectionIds = ['hero', 'worked-with-section', 'featured-videos-section', 'contact'];
+  const trackedSectionIds = ['hero', 'worked-with-section', 'contact'];
   const trackedSections = trackedSectionIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
@@ -34,10 +34,9 @@
     currentActiveIndex = index;
     currentActiveId = activeId;
 
-    // Highlight matching navbar link (group Featured Videos under Worked With if scrolled midway)
-    const navTarget = activeId === 'featured-videos-section' ? 'worked-with-section' : activeId;
+    // Highlight matching navbar link
     navLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('data-target') === navTarget);
+      link.classList.toggle('active', link.getAttribute('data-target') === activeId);
     });
 
     // Update Right Indicator Dots
@@ -127,7 +126,6 @@
   }
 
   attachCleanImageFallback('.polaroid-avatar-img', '.polaroid-photo-window');
-  attachCleanImageFallback('.featured-thumb-img', '.featured-video-card');
 
 
   /* ----------------------------------------------------------------------------
@@ -377,12 +375,6 @@
   if (openShowreelBtn) {
     openShowreelBtn.addEventListener('click', () => openShowreelModal());
   }
-  document.querySelectorAll('.featured-video-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      const videoTitle = card.getAttribute('data-video-title') || 'SHOWREEL';
-      openShowreelModal(videoTitle);
-    });
-  });
   if (closeShowreelBtn) {
     closeShowreelBtn.addEventListener('click', closeShowreelModal);
   }
@@ -750,7 +742,7 @@
     let hoveredInteractive = false;
     let lastStateKey = '';
 
-    const INTERACTIVE_SELECTOR = 'a, button, .polaroid-card, .featured-video-card, .package-card, .contact-btn, .dot-btn';
+    const INTERACTIVE_SELECTOR = 'a, button, .polaroid-card, .contact-btn, .dot-btn';
 
     function setCursorMode(mode, labelText) {
       const nextKey = `${mode}:${labelText}`;
@@ -843,10 +835,6 @@
      ---------------------------------------------------------------------------- */
   function initCardTiltAndGlare() {
     const tiltPairs = [];
-
-    document.querySelectorAll('.package-card').forEach((card) => {
-      tiltPairs.push({ trigger: card, target: card, maxTilt: 6 });
-    });
 
     document.querySelectorAll('.panel-box').forEach((panel) => {
       tiltPairs.push({ trigger: panel, target: panel, maxTilt: 4.5 });
@@ -1085,5 +1073,51 @@
   }
 
   initIceDustCursorTrail();
+
+
+  /* ----------------------------------------------------------------------------
+     12. POLAROID CLICK-TO-REVEAL IN WHITE CHIN (#worked-with-section)
+     ---------------------------------------------------------------------------- */
+  function initPolaroidClickToReveal() {
+    const workedSection = document.getElementById('worked-with-section');
+    const polaroidCards = Array.from(document.querySelectorAll('.polaroid-card'));
+    if (!workedSection || !polaroidCards.length) return;
+
+    function clearActivePolaroids() {
+      polaroidCards.forEach((card) => {
+        card.classList.remove('is-active');
+        card.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    polaroidCards.forEach((card) => {
+      card.setAttribute('aria-expanded', 'false');
+
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        if (card.classList.contains('is-active')) {
+          const url = card.getAttribute('href');
+          if (url) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+          }
+          return;
+        }
+
+        clearActivePolaroids();
+        card.classList.add('is-active');
+        card.setAttribute('aria-expanded', 'true');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!workedSection.contains(e.target) || !e.target.closest('.polaroid-card')) {
+        clearActivePolaroids();
+      }
+    });
+  }
+
+  initPolaroidClickToReveal();
 
 })();

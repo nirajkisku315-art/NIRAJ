@@ -980,7 +980,7 @@ html, body {
   text-decoration: none;
   color: #0f172a;
   background: linear-gradient(170deg, #f8fafc 0%, #f1f5f9 65%, #e2e8f0 100%);
-  padding: 10px 10px 34px 10px;
+  padding: 10px 10px 6px 10px;
   border-radius: 4px;
   box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
   transform-origin: 50% -14px;
@@ -1114,66 +1114,6 @@ html, body {
   box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
 }
 
-.polaroid-chin {
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 0;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.polaroid-handle {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: #0f172a;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Floating Frosted Tooltip Pill Below Hovered Polaroid */
-.polaroid-tooltip {
-  position: absolute;
-  top: calc(100% + 12px);
-  left: 50%;
-  transform: translateX(-50%) translateY(6px);
-  z-index: 20;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  padding: 7px 13px;
-  border-radius: 999px;
-  background: rgba(7, 11, 20, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(125, 211, 252, 0.48);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6), 0 0 18px rgba(56, 189, 248, 0.25);
-  color: #e0f2fe;
-  font-size: 0.72rem;
-  font-weight: 500;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease, transform 0.28s var(--ease-smooth);
-}
-
-.polaroid-tooltip i {
-  color: #38bdf8;
-  font-size: 0.82rem;
-}
-
-.polaroid-tooltip strong {
-  color: #ffffff;
-  font-weight: 700;
-}
-
 .polaroid-slot:hover {
   z-index: 20;
 }
@@ -1195,187 +1135,62 @@ html, body {
   box-shadow: 0 22px 45px rgba(56, 189, 248, 0.35);
 }
 
-.polaroid-slot:hover .polaroid-tooltip,
-.polaroid-card:focus-visible + .polaroid-tooltip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
 .polaroid-card:hover .polaroid-avatar-img {
   transform: scale(1.04);
 }
 
-/* --------------------------------------------------------------------------
-   SECTION 3: SECOND ROUNDED PANEL — "FEATURED VIDEOS" 3x2 THUMBNAIL GRID
-   -------------------------------------------------------------------------- */
-.featured-videos-section {
-  position: relative;
-  max-width: 1120px;
-  margin: 28px auto 64px;
-  background: rgba(11, 18, 32, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(125, 211, 252, 0.2);
-  border-radius: 24px;
-  padding: 52px 32px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 24px 56px rgba(0, 0, 0, 0.55);
-}
-
-.featured-videos-heading {
-  font-family: var(--font-heading);
-  font-size: clamp(1.85rem, 3.8vw, 2.55rem);
-  font-weight: 800;
-  letter-spacing: -0.01em;
+/* White Polaroid Chin & Click-to-Reveal Channel Info */
+.polaroid-chin {
+  padding: 8px 6px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  color: #ffffff;
-  margin-bottom: 2rem;
 }
 
-.featured-videos-heading span {
-  color: #7dd3fc;
-  text-shadow: 0 0 24px rgba(56, 189, 248, 0.38);
-}
-
-.featured-videos-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.featured-video-card {
-  position: relative;
-  display: block;
+.polaroid-info {
   width: 100%;
-  padding: 0;
-  aspect-ratio: 16 / 9;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(125, 211, 252, 0.22);
-  background: linear-gradient(150deg, rgba(15, 26, 48, 0.96) 0%, rgba(7, 11, 20, 0.98) 100%);
-  cursor: pointer;
-  transform: translateZ(0) scale(1);
-  transition:
-    transform 0.35s var(--ease-smooth),
-    opacity 0.3s ease,
-    filter 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.featured-thumb-img {
-  position: relative;
-  z-index: 2;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.45s var(--ease-smooth);
-}
-
-.featured-video-card.is-fallback .featured-thumb-img {
-  display: none;
-}
-
-.featured-fallback-preview {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
   display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
-  padding: 0.85rem 1rem;
-  background:
-    radial-gradient(circle at 75% 22%, rgba(56, 189, 248, 0.16), transparent 55%),
-    radial-gradient(circle at 20% 80%, rgba(14, 165, 233, 0.1), transparent 55%),
-    linear-gradient(155deg, rgba(16, 28, 52, 0.95) 0%, rgba(7, 11, 20, 0.99) 100%);
-}
-
-.featured-frost-sheen {
-  position: absolute;
-  inset: -40%;
-  background: linear-gradient(115deg, transparent 36%, rgba(186, 230, 253, 0.14) 50%, transparent 64%);
-  transform: translateX(-65%);
-  animation: arcticSheenSweep 6s ease-in-out infinite;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(4px);
   pointer-events: none;
+  transition: all 0.25s ease;
 }
 
-.featured-fallback-label {
-  position: relative;
-  z-index: 2;
+.polaroid-card.is-active {
+  z-index: 20;
+  box-shadow: 0 22px 45px rgba(56, 189, 248, 0.34), 0 0 0 2px rgba(56, 189, 248, 0.55);
+}
+
+.polaroid-card.is-active .polaroid-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.polaroid-channel-name {
+  max-width: 100%;
   font-family: var(--font-heading);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #bae6fd;
-  background: rgba(7, 11, 20, 0.65);
-  border: 1px solid rgba(125, 211, 252, 0.28);
-  padding: 0.28rem 0.65rem;
-  border-radius: 999px;
+  line-height: 1.2;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.featured-play-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at center, rgba(7, 11, 20, 0.18), rgba(7, 11, 20, 0.45));
-  pointer-events: none;
-  transition: background 0.3s ease;
-}
-
-.featured-play-circle {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(12, 22, 42, 0.72);
-  border: 1px solid rgba(186, 230, 253, 0.45);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #ffffff;
-  font-size: 0.92rem;
-  padding-left: 2px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 18px rgba(56, 189, 248, 0.24);
-  transition: transform 0.3s var(--ease-smooth), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-@media (hover: hover) {
-  .featured-videos-grid:hover .featured-video-card {
-    opacity: 0.5;
-    filter: brightness(0.8);
-  }
-  .featured-videos-grid .featured-video-card:hover {
-    opacity: 1;
-    filter: brightness(1.06);
-    transform: scale(1.03);
-    z-index: 4;
-    border-color: rgba(56, 189, 248, 0.85);
-    box-shadow:
-      0 16px 38px rgba(2, 132, 199, 0.3),
-      0 0 24px rgba(56, 189, 248, 0.3);
-  }
-}
-
-.featured-video-card:hover .featured-thumb-img {
-  transform: scale(1.05);
-}
-
-.featured-video-card:hover .featured-play-overlay {
-  background: radial-gradient(circle at center, rgba(7, 11, 20, 0.08), rgba(7, 11, 20, 0.28));
-}
-
-.featured-video-card:hover .featured-play-circle {
-  transform: scale(1.1);
-  background: rgba(14, 165, 233, 0.42);
-  border-color: rgba(186, 230, 253, 0.9);
-  box-shadow: 0 0 24px rgba(56, 189, 248, 0.55);
+.polaroid-stats {
+  max-width: 100%;
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #475569;
+  margin-top: 2px;
 }
 
 @keyframes arcticSheenSweep {
@@ -1396,19 +1211,18 @@ html, body {
 }
 
 /* --------------------------------------------------------------------------
-   SECTION 4: CONTACT & CLIENT RATINGS POSTER (Midnight Arctic #070B14)
+   SECTION 3: DIRECT CONTACT CARD (Midnight Arctic #070B14)
    -------------------------------------------------------------------------- */
 .section-contact {
   flex-direction: column;
-  padding: 2rem 2rem 4.5rem;
+  padding: 2.5rem 1.5rem 4rem;
   height: auto;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: auto;
   background: #070B14;
   overflow: visible;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
 }
 
 .section-contact .section-content {
@@ -1420,347 +1234,16 @@ html, body {
   align-items: center;
 }
 
-/* ==========================================================================
-   LIQUID GLASS EDITING PACKAGES SHOWCASE
-   ========================================================================== */
-.packages-glass-container {
-  position: relative;
+.contact-center-wrap {
   width: 100%;
-  max-width: 1180px;
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(186, 230, 253, 0.28);
-  border-radius: 24px;
-  padding: 3rem 2.25rem 2.75rem;
-  margin-bottom: 3.5rem;
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 8px 32px rgba(2, 132, 199, 0.12),
-    0 25px 60px rgba(0, 0, 0, 0.7);
-  overflow: hidden;
+  max-width: 560px;
+  margin: 0 auto 64px;
 }
 
-/* Liquid Glass Specular Ambient Light Flare */
-.packages-glass-container::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 20%;
-  width: 60%;
-  height: 120px;
-  background: radial-gradient(ellipse at top, rgba(251, 146, 60, 0.15), transparent 70%);
-  pointer-events: none;
-}
-
-/* Glass Header */
-.packages-header {
-  text-align: center;
-  margin-bottom: 2.75rem;
-  position: relative;
-  z-index: 2;
-}
-
-.packages-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-heading);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent-warm);
-  background: rgba(251, 146, 60, 0.1);
-  border: 1px solid rgba(251, 146, 60, 0.3);
-  padding: 0.35rem 0.9rem;
-  border-radius: 20px;
-  margin-bottom: 0.85rem;
-}
-
-.packages-heading {
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: var(--text-white);
-  line-height: 1.1;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
-}
-
-.packages-subtext {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  margin-top: 0.45rem;
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* 3 Package Cards Grid */
-.packages-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.6rem;
-  width: 100%;
-  align-items: stretch;
-  position: relative;
-  z-index: 2;
-}
-
-/* Individual Package Card */
-.package-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(186, 230, 253, 0.28);
-  border-radius: 20px;
-  padding: 2.2rem 1.6rem 1.8rem;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 32px rgba(2, 132, 199, 0.12), 0 10px 30px rgba(0, 0, 0, 0.5);
-  transform: perspective(950px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 0.38s var(--ease-smooth), border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.package-card:hover {
-  transform: perspective(950px) translateY(-6px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  border-color: rgba(125, 211, 252, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 20px 45px rgba(0, 0, 0, 0.75), 0 0 26px rgba(125, 211, 252, 0.22);
-}
-
-/* Middle Card Highlight: STANDARD (Most Popular) */
-.package-card.is-popular {
-  background: linear-gradient(180deg, rgba(251, 146, 60, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border: 1px solid rgba(186, 230, 253, 0.36);
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    0 8px 32px rgba(2, 132, 199, 0.16),
-    0 22px 50px rgba(0, 0, 0, 0.8),
-    0 0 32px rgba(125, 211, 252, 0.16);
-}
-
-.package-card.is-popular:hover {
-  transform: perspective(950px) translateY(-8px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  border-color: rgba(125, 211, 252, 0.65);
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 25px 60px rgba(0, 0, 0, 0.85),
-    0 0 36px rgba(125, 211, 252, 0.28);
-}
-
-.popular-badge {
-  position: absolute;
-  top: -13px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(135deg, #fb923c, #ea580c);
-  color: #050302;
-  font-family: var(--font-heading);
-  font-size: 0.68rem;
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 0.32rem 0.95rem;
-  border-radius: 20px;
-  box-shadow: 0 4px 18px rgba(251, 146, 60, 0.55);
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  white-space: nowrap;
-  z-index: 5;
-}
-
-.popular-badge i {
-  font-size: 0.72rem;
-}
-
-/* Card Top: Tier & Price */
-.package-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 0.75rem;
-}
-
-.package-tier {
-  font-family: var(--font-heading);
-  font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-.package-card.is-popular .package-tier {
-  color: var(--accent-warm);
-}
-
-.package-price-wrap {
-  display: flex;
-  align-items: flex-start;
-  gap: 2px;
-}
-
-.package-currency {
-  font-family: var(--font-heading);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--accent-warm);
-  line-height: 1;
-  margin-top: 4px;
-}
-
-.package-price {
-  font-family: var(--font-heading);
-  font-size: 2.85rem;
-  font-weight: 900;
-  line-height: 1;
-  color: var(--text-white);
-  letter-spacing: -0.02em;
-}
-
-.package-title {
-  font-family: var(--font-heading);
-  font-size: 1.22rem;
-  font-weight: 800;
-  color: var(--text-white);
-  margin-bottom: 0.5rem;
-  line-height: 1.3;
-}
-
-.package-desc {
-  font-size: 0.86rem;
-  color: var(--text-muted);
-  line-height: 1.55;
-  margin-bottom: 1.35rem;
-  min-height: 48px;
-}
-
-/* Specs Box */
-.package-specs-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--border-glass);
-  border-radius: 12px;
-  padding: 0.85rem 1rem;
-  margin-bottom: 1.35rem;
-}
-
-.spec-item {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.spec-item i {
-  color: var(--accent-warm);
-  font-size: 0.82rem;
-  width: 14px;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-/* Features List */
-.package-features {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  margin-bottom: 1.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border-glass);
-}
-
-.package-features li {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.84rem;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.package-features li i {
-  color: #34d399; /* Green checkmark */
-  font-size: 0.75rem;
-  flex-shrink: 0;
-}
-
-/* CTA Buttons */
-.btn-package {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  width: 100%;
-  min-height: 48px;
-  border-radius: 12px;
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 800;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.3s var(--ease-smooth);
-  margin-top: auto;
-}
-
-.btn-pkg-basic,
-.btn-pkg-premium {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: var(--text-white);
-}
-
-.btn-pkg-basic:hover,
-.btn-pkg-premium:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.35);
-  color: var(--text-white);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
-}
-
-.btn-pkg-standard {
-  background: linear-gradient(135deg, #fb923c, #f97316);
-  border: 1px solid rgba(251, 146, 60, 0.6);
-  color: #0b0705;
-  box-shadow: 0 8px 20px rgba(251, 146, 60, 0.35);
-}
-
-.btn-pkg-standard:hover {
-  background: linear-gradient(135deg, #f97316, #ea580c);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(251, 146, 60, 0.55);
-}
-
-.btn-package i {
-  font-size: 0.8rem;
-  transition: transform 0.25s ease;
-}
-
-.btn-package:hover i {
-  transform: translateX(4px);
-}
-
-.contact-ratings-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  width: 100%;
-  max-width: 1180px;
-  align-items: stretch;
-}
-
-/* Glass Panels */
+/* Glass Panel */
 .panel-box {
   position: relative;
+  width: 100%;
   background: var(--bg-card);
   border: 1px solid rgba(186, 230, 253, 0.28);
   border-radius: 24px;
@@ -1780,104 +1263,7 @@ html, body {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 22px 50px rgba(0, 0, 0, 0.75), 0 0 26px rgba(125, 211, 252, 0.2);
 }
 
-/* Left Panel: Ratings & Reviews */
-.rating-header {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--border-glass);
-}
-
-.score-badge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: rgba(251, 146, 60, 0.12);
-  border: 1px solid rgba(251, 146, 60, 0.3);
-  padding: 0.75rem 1.25rem;
-  border-radius: 16px;
-}
-
-.score-num {
-  font-family: var(--font-heading);
-  font-size: 2.2rem;
-  font-weight: 900;
-  color: var(--accent-warm);
-  line-height: 1;
-  margin-bottom: 0.3rem;
-}
-
-.stars-row {
-  display: flex;
-  gap: 0.25rem;
-  color: var(--accent-gold);
-  font-size: 0.8rem;
-}
-
-.score-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.score-title {
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: var(--text-white);
-  margin-bottom: 0.2rem;
-}
-
-.score-sub {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-/* Reviews List */
-.reviews-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-}
-
-.review-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-glass);
-  border-radius: 14px;
-  padding: 1.1rem 1.35rem;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.review-card:hover {
-  transform: translateX(4px);
-  border-color: var(--border-glass-hover);
-}
-
-.review-quote {
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.88);
-  margin-bottom: 0.5rem;
-}
-
-.review-author {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.8rem;
-}
-
-.author-name {
-  font-weight: 700;
-  color: var(--text-white);
-}
-
-.author-tag {
-  color: var(--accent-warm);
-}
-
-/* Right Panel: Direct Contact */
+/* Direct Contact Card Header */
 .contact-header {
   margin-bottom: 2rem;
 }
@@ -2025,69 +1411,25 @@ html, body {
     margin-top: 0;
   }
 
-  /* Section 2 & 3: Worked With & Featured Videos on Tablet */
+  /* Section 2: Worked With on Tablet */
   .worked-with-section {
     padding: 56px 18px;
   }
-  .featured-videos-section {
-    max-width: calc(100% - 36px);
-    padding: 44px 24px;
-    margin: 24px auto 48px;
-  }
-  .featured-videos-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
 
-  /* Section 4: Liquid Glass Packages & Contact on Tablet */
+  /* Section 3: Direct Contact Card on Tablet */
   .section-contact {
-    padding: 5rem 1.5rem 4rem;
+    padding: 2.5rem 1.5rem 3.5rem;
   }
-  .packages-glass-container {
-    padding: 2.5rem 1.5rem 2.25rem;
-    margin-bottom: 2.5rem;
-    max-width: 960px;
-  }
-  .packages-header {
-    margin-bottom: 2rem;
-  }
-  .packages-heading {
-    font-size: 2.3rem;
-  }
-  .packages-grid {
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.25rem;
-  }
-  .package-card {
-    padding: 1.85rem 1.35rem 1.6rem;
-  }
-  .package-price {
-    font-size: 2.5rem;
-  }
-  .package-title {
-    font-size: 1.15rem;
-  }
-  .package-desc {
-    font-size: 0.84rem;
-    min-height: auto;
-  }
-  .contact-ratings-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    max-width: 960px;
+  .contact-center-wrap {
+    max-width: 560px;
+    margin: 0 auto 56px;
   }
   .panel-box {
-    padding: 1.75rem;
+    padding: 2rem;
     border-radius: 20px;
   }
-  .score-badge {
-    padding: 0.6rem 1rem;
-  }
-  .score-num {
-    font-size: 2rem;
-  }
   .contact-title {
-    font-size: 1.85rem;
+    font-size: 1.95rem;
   }
   .contact-btn {
     min-height: 48px;
@@ -2164,27 +1506,16 @@ html, body {
     font-size: 0.65rem;
   }
 
-  /* Section 2 & 3: Worked With & Featured Videos on Mobile */
+  /* Section 2: Worked With on Mobile */
   .worked-with-section {
-    padding: 48px 14px 60px;
-  }
-  .featured-videos-section {
-    max-width: calc(100% - 28px);
-    margin: 18px auto 40px;
-    padding: 36px 16px;
-    border-radius: 20px;
-  }
-  .featured-videos-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    padding: 48px 14px 54px;
   }
 
-  /* Section 4: Liquid Glass Packages & Contact on Mobile */
+  /* Section 3: Direct Contact Card on Mobile */
   .section-contact {
-    padding: 4.5rem 0.85rem 3rem;
+    padding: 1.5rem 0.85rem 2.5rem;
     height: auto;
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: auto;
     overflow: visible;
   }
   .section-contact .section-content {
@@ -2193,123 +1524,16 @@ html, body {
     padding: 0;
     width: 100%;
   }
-  .packages-glass-container {
-    padding: 2rem 1.15rem 1.85rem;
-    border-radius: 20px;
-    margin-bottom: 2.25rem;
-    width: 100%;
+  .contact-center-wrap {
     max-width: 440px;
-  }
-  .packages-header {
-    margin-bottom: 1.75rem;
-  }
-  .packages-tag {
-    font-size: 0.68rem;
-    padding: 0.3rem 0.75rem;
-  }
-  .packages-heading {
-    font-size: 1.85rem;
-  }
-  .packages-subtext {
-    font-size: 0.82rem;
-  }
-  .packages-grid {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-    width: 100%;
-    max-width: 440px;
-    margin: 0 auto;
-  }
-  .package-card {
-    padding: 1.75rem 1.25rem 1.5rem;
-    border-radius: 18px;
-  }
-  .package-card.is-popular {
-    margin-top: 0.5rem;
-  }
-  .package-tier {
-    font-size: 0.85rem;
-  }
-  .package-price {
-    font-size: 2.4rem;
-  }
-  .package-currency {
-    font-size: 1.2rem;
-  }
-  .package-title {
-    font-size: 1.15rem;
-  }
-  .package-desc {
-    font-size: 0.82rem;
-    min-height: auto;
-    margin-bottom: 1rem;
-  }
-  .package-specs-grid {
-    padding: 0.75rem 0.85rem;
-    margin-bottom: 1rem;
-    gap: 0.45rem;
-  }
-  .spec-item {
-    font-size: 0.78rem;
-  }
-  .package-features {
-    gap: 0.5rem;
-    margin-bottom: 1.4rem;
-  }
-  .package-features li {
-    font-size: 0.8rem;
-  }
-  .btn-package {
-    min-height: 46px;
-    font-size: 0.9rem;
-  }
-  .contact-ratings-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    max-width: 440px;
-    margin: 0 auto;
+    margin: 0 auto 36px;
   }
   .panel-box {
-    padding: 1.25rem 1rem;
+    padding: 1.4rem 1.1rem;
     border-radius: 18px;
   }
-  .rating-header {
-    gap: 0.85rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.85rem;
-  }
-  .score-badge {
-    padding: 0.5rem 0.85rem;
-    border-radius: 12px;
-  }
-  .score-num {
-    font-size: 1.7rem;
-  }
-  .stars-row {
-    font-size: 0.72rem;
-  }
-  .score-title {
-    font-size: 1rem;
-  }
-  .score-sub {
-    font-size: 0.75rem;
-  }
-  .reviews-list {
-    gap: 0.65rem;
-  }
-  .review-card {
-    padding: 0.65rem 0.85rem;
-    border-radius: 12px;
-  }
-  .review-quote {
-    font-size: 0.82rem;
-    line-height: 1.45;
-  }
-  .review-author {
-    font-size: 0.75rem;
-  }
   .contact-header {
-    margin-bottom: 0.85rem;
+    margin-bottom: 1.1rem;
   }
   .contact-title {
     font-size: 1.6rem;
@@ -2365,12 +1589,6 @@ html, body {
   }
   .nav-link {
     font-size: 0.72rem;
-  }
-  .packages-heading {
-    font-size: 1.6rem;
-  }
-  .package-price {
-    font-size: 2.1rem;
   }
 }
 
@@ -2438,7 +1656,6 @@ html, body {
 }
 
 /* 2. Card Holographic Border Glare & 3D Perspective Tilt Spotlight */
-.package-card::before,
 .panel-box::before {
   content: '';
   position: absolute;
@@ -2458,7 +1675,6 @@ html, body {
   z-index: 3;
 }
 
-.package-card::after,
 .panel-box::after {
   content: '';
   position: absolute;
@@ -2482,10 +1698,6 @@ html, body {
   z-index: 4;
 }
 
-.package-card:hover::before,
-.package-card.is-tilting::before,
-.package-card:hover::after,
-.package-card.is-tilting::after,
 .panel-box:hover::before,
 .panel-box.is-tilting::before,
 .panel-box:hover::after,
@@ -2493,7 +1705,6 @@ html, body {
   opacity: 1;
 }
 
-.package-card.is-tilting,
 .panel-box.is-tilting {
   transition: transform 0.1s ease-out, border-color 0.35s ease, box-shadow 0.35s ease;
 }
@@ -2515,7 +1726,6 @@ html, body {
   pointer-events: none;
 }
 
-.js-reveal .package-card.is-tilting,
 .js-reveal .panel-box.is-tilting {
   transition: transform 0.1s ease-out, border-color 0.35s ease, box-shadow 0.35s ease;
 }
@@ -2523,8 +1733,7 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .ambient-orb,
   .hero-arctic-mist,
-  .worked-fallback-sheen,
-  .featured-frost-sheen {
+  .worked-fallback-sheen {
     animation: none !important;
   }
   .js-reveal .rack-reveal {
@@ -2660,53 +1869,25 @@ html, body {
     transform: translateX(-50%) translateY(3px);
   }
 
-  /* Worked With, Featured Videos, Editing Packages, Let's Work on Mobile */
+  /* Worked With & Let's Work on Mobile */
   .worked-with-section {
-    padding: 52px 14px 64px;
+    padding: 52px 14px 54px;
   }
   .worked-with-heading {
     margin-bottom: 1.25rem;
   }
-  .featured-videos-section {
-    max-width: calc(100% - 32px);
-    margin: 20px auto 44px;
-    padding: 36px 18px;
-    border-radius: 20px;
-  }
-  .featured-videos-heading {
-    margin-bottom: 1.4rem;
-  }
-  .featured-videos-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
 
   .section-contact {
-    padding: 2rem 1rem 3rem;
+    padding: 1.5rem 1rem 2.75rem;
   }
-  .packages-glass-container {
+  .contact-center-wrap {
     width: 100%;
-    max-width: 420px;
-    margin-inline: auto;
-    padding: 2rem 1.15rem 1.85rem;
-  }
-  .packages-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    width: 100%;
-    max-width: 420px;
-    margin-inline: auto;
-  }
-  .contact-ratings-grid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-    width: 100%;
-    max-width: 420px;
-    margin-inline: auto;
+    max-width: 440px;
+    margin: 0 auto 36px;
   }
   .panel-box {
     width: 100%;
-    padding: 1.35rem 1.1rem;
+    padding: 1.45rem 1.15rem;
   }
   .contact-btn {
     min-height: 48px;
@@ -2747,8 +1928,19 @@ html, body {
     margin-top: 12px;
   }
   .polaroid-card {
-    padding: 5px 5px 22px 5px;
+    padding: 5px 5px 4px 5px;
     border-radius: 3px;
+  }
+  .polaroid-chin {
+    padding: 5px 3px;
+    min-height: 34px;
+  }
+  .polaroid-channel-name {
+    font-size: 0.62rem;
+  }
+  .polaroid-stats {
+    font-size: 0.48rem;
+    line-height: 1.15;
   }
   .wooden-clothespin {
     top: -14px;
@@ -2759,34 +1951,5 @@ html, body {
     width: 34px;
     height: 34px;
     font-size: 0.9rem;
-  }
-  .polaroid-chin {
-    left: 5px;
-    right: 5px;
-    height: 22px;
-  }
-  .polaroid-handle {
-    font-size: 0.56rem;
-  }
-  .polaroid-tooltip {
-    font-size: 0.62rem;
-    padding: 5px 9px;
-  }
-  .polaroid-slot-1 .polaroid-tooltip {
-    left: 0;
-    transform: translateX(0) translateY(6px);
-  }
-  .polaroid-slot-1:hover .polaroid-tooltip,
-  .polaroid-slot-1 .polaroid-card:focus-visible + .polaroid-tooltip {
-    transform: translateX(0) translateY(0);
-  }
-  .polaroid-slot-3 .polaroid-tooltip {
-    left: auto;
-    right: 0;
-    transform: translateX(0) translateY(6px);
-  }
-  .polaroid-slot-3:hover .polaroid-tooltip,
-  .polaroid-slot-3 .polaroid-card:focus-visible + .polaroid-tooltip {
-    transform: translateX(0) translateY(0);
   }
 }
