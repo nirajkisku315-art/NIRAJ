@@ -154,7 +154,6 @@
   const audioToggle = document.getElementById('audioToggle');
   const showreelModal = document.getElementById('showreelModal');
   const showreelVideo = document.getElementById('showreelVideo');
-  const openShowreelBtn = document.getElementById('openShowreelBtn');
   const closeShowreelBtn = document.getElementById('closeShowreelBtn');
 
   let isMusicPlaying = false;
@@ -372,9 +371,6 @@
     wasMusicPlayingBeforeModal = false;
   }
 
-  if (openShowreelBtn) {
-    openShowreelBtn.addEventListener('click', () => openShowreelModal());
-  }
   if (closeShowreelBtn) {
     closeShowreelBtn.addEventListener('click', closeShowreelModal);
   }
