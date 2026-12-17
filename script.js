@@ -14,7 +14,7 @@
 
   // Cached DOM Elements
   const scrollContainer = document.getElementById('scrollContainer');
-  const trackedSectionIds = ['hero', 'worked-with-section', 'contact'];
+  const trackedSectionIds = ['hero', 'worked-with-section', 'featured-videos-section', 'contact'];
   const trackedSections = trackedSectionIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
@@ -391,6 +391,117 @@
     }
   });
 
+  // Featured Videos Floating YouTube Popup Player (#ytVideoModal)
+  const ytVideoModal = document.getElementById('ytVideoModal');
+  const ytModalIframe = document.getElementById('ytModalIframe');
+  const ytModalExternal = document.getElementById('ytModalExternal');
+  const ytModalClose = document.getElementById('ytModalClose');
+  const featuredYtCards = document.querySelectorAll('.featured-yt-card');
+  let wasMusicPlayingBeforeYtModal = false;
+
+  // Automatic YouTube Thumbnail Loader (maxresdefault.jpg -> hqdefault.jpg -> clean fallback)
+  featuredYtCards.forEach((card) => {
+    const videoId = (card.getAttribute('data-video-id') || '').trim();
+    const img = card.querySelector('.featured-yt-thumb');
+    if (!img || !videoId) return;
+
+    const maxResUrl = `https://img.youtube.com/vi/${encodeURIComponent(videoId)}/maxresdefault.jpg`;
+    const hqUrl = `https://img.youtube.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
+
+    img.addEventListener('error', () => {
+      if (!img.dataset.triedHq) {
+        img.dataset.triedHq = 'true';
+        img.src = hqUrl;
+      } else {
+        card.classList.add('is-fallback');
+      }
+    });
+
+    img.addEventListener('load', () => {
+      // YouTube returns a 120x90 gray placeholder when maxresdefault does not exist
+      if (img.naturalWidth <= 120 && !img.dataset.triedHq) {
+        img.dataset.triedHq = 'true';
+        img.src = hqUrl;
+        return;
+      }
+      if (img.naturalWidth > 0) {
+        card.classList.remove('is-fallback');
+      }
+    });
+
+    if (img.getAttribute('src') !== maxResUrl) {
+      img.src = maxResUrl;
+    } else if (img.complete && img.naturalWidth === 0 && !img.dataset.triedHq) {
+      img.dataset.triedHq = 'true';
+      img.src = hqUrl;
+    }
+  });
+
+  function openYtModal(videoId) {
+    if (!ytVideoModal || !ytModalIframe || !videoId) return;
+
+    wasMusicPlayingBeforeYtModal = isMusicPlaying;
+    if (isMusicPlaying) {
+      pauseMusic();
+    }
+
+    const encodedId = encodeURIComponent(videoId);
+    ytModalIframe.src = `https://www.youtube.com/embed/${encodedId}?autoplay=1&rel=0`;
+    if (ytModalExternal) {
+      ytModalExternal.href = `https://www.youtube.com/watch?v=${encodedId}`;
+    }
+
+    ytVideoModal.hidden = false;
+    requestAnimationFrame(() => {
+      ytVideoModal.classList.add('is-open');
+    });
+  }
+
+  function closeYtModal() {
+    if (!ytVideoModal || ytVideoModal.hidden) return;
+    ytVideoModal.classList.remove('is-open');
+
+    if (ytModalIframe) {
+      ytModalIframe.src = '';
+    }
+
+    setTimeout(() => {
+      if (!ytVideoModal.classList.contains('is-open')) {
+        ytVideoModal.hidden = true;
+      }
+    }, 280);
+
+    if (wasMusicPlayingBeforeYtModal && isAudioEnabled) {
+      playMusic();
+    }
+    wasMusicPlayingBeforeYtModal = false;
+  }
+
+  featuredYtCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const videoId = (card.getAttribute('data-video-id') || '').trim();
+      if (videoId) {
+        openYtModal(videoId);
+      }
+    });
+  });
+
+  if (ytModalClose) {
+    ytModalClose.addEventListener('click', closeYtModal);
+  }
+  if (ytVideoModal) {
+    ytVideoModal.addEventListener('click', (e) => {
+      if (e.target === ytVideoModal) {
+        closeYtModal();
+      }
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && ytVideoModal && ytVideoModal.classList.contains('is-open')) {
+      closeYtModal();
+    }
+  });
+
 
   /* ----------------------------------------------------------------------------
      6. INTERACTIVE BLUE MORPHO BUTTERFLY (Flight, 4 HP, Defeat & Respawn)
@@ -742,7 +853,7 @@
     let hoveredInteractive = false;
     let lastStateKey = '';
 
-    const INTERACTIVE_SELECTOR = 'a, button, .polaroid-card, .contact-btn, .dot-btn';
+    const INTERACTIVE_SELECTOR = 'a, button, .polaroid-card, .featured-yt-card, .contact-btn, .dot-btn';
 
     function setCursorMode(mode, labelText) {
       const nextKey = `${mode}:${labelText}`;
@@ -1073,51 +1184,5 @@
   }
 
   initIceDustCursorTrail();
-
-
-  /* ----------------------------------------------------------------------------
-     12. POLAROID CLICK-TO-REVEAL IN WHITE CHIN (#worked-with-section)
-     ---------------------------------------------------------------------------- */
-  function initPolaroidClickToReveal() {
-    const workedSection = document.getElementById('worked-with-section');
-    const polaroidCards = Array.from(document.querySelectorAll('.polaroid-card'));
-    if (!workedSection || !polaroidCards.length) return;
-
-    function clearActivePolaroids() {
-      polaroidCards.forEach((card) => {
-        card.classList.remove('is-active');
-        card.setAttribute('aria-expanded', 'false');
-      });
-    }
-
-    polaroidCards.forEach((card) => {
-      card.setAttribute('aria-expanded', 'false');
-
-      card.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-
-        if (card.classList.contains('is-active')) {
-          const url = card.getAttribute('href');
-          if (url) {
-            window.open(url, '_blank', 'noopener,noreferrer');
-          }
-          return;
-        }
-
-        clearActivePolaroids();
-        card.classList.add('is-active');
-        card.setAttribute('aria-expanded', 'true');
-      });
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!workedSection.contains(e.target) || !e.target.closest('.polaroid-card')) {
-        clearActivePolaroids();
-      }
-    });
-  }
-
-  initPolaroidClickToReveal();
 
 })();

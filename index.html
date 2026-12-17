@@ -6,10 +6,10 @@
   <title>NIRAJ — Video Editor</title>
   <meta name="description" content="Portfolio of Niraj — High-impact, retention-focused video editor for creators and brands.">
 
-  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+  <!-- Google Fonts: Syne, Playfair Display, JetBrains Mono, Space Grotesk & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Playfair+Display:ital,wght@1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <!-- Font Awesome Icons (Socials & Stars) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -36,6 +36,7 @@
         <nav class="nav-links">
           <a href="#hero" class="nav-link active" data-target="hero">Home</a>
           <a href="#worked-with-section" class="nav-link" data-target="worked-with-section">Worked With</a>
+          <a href="#featured-videos-section" class="nav-link" data-target="featured-videos-section">Videos</a>
           <a href="#contact" class="nav-link" data-target="contact">Contact</a>
         </nav>
 
@@ -62,7 +63,10 @@
     <button class="dot-btn" data-target="worked-with-section" aria-label="Go to Section 2: Worked With">
       <span class="dot-label">Worked With</span>
     </button>
-    <button class="dot-btn" data-target="contact" aria-label="Go to Section 3: Contact">
+    <button class="dot-btn" data-target="featured-videos-section" aria-label="Go to Section 3: Featured Videos">
+      <span class="dot-label">Videos</span>
+    </button>
+    <button class="dot-btn" data-target="contact" aria-label="Go to Section 4: Contact">
       <span class="dot-label">Contact</span>
     </button>
   </aside>
@@ -121,7 +125,8 @@
       <!-- SECTION 2: OVERLAPPING ROUNDED PANEL + HANGING POLAROID ROPE SHOWCASE -->
       <section class="worked-with-section" id="worked-with-section">
         <div class="polaroid-showcase rack-reveal">
-          <h2 class="worked-with-heading">Worked With</h2>
+          <span class="section-eyebrow">CREATORS &amp; CLIENTS</span>
+          <h2 class="worked-with-heading editorial-heading"><span class="heading-syne">Worked</span> <span class="heading-playfair">With</span></h2>
 
           <!-- Curved Braided Rope & 3 Hanging Polaroid YouTube Channel Cards -->
           <div class="polaroid-clothesline">
@@ -213,9 +218,9 @@
                 </a>
               </div>
 
-              <!-- Polaroid 3 (Right Tilt +5.5deg, avatar3.jpg -> @imbixu) -->
+              <!-- Polaroid 3 (Right Tilt +5.5deg, avatar3.jpg -> @RawRawKnee) -->
               <div class="polaroid-slot polaroid-slot-3">
-                <a href="https://www.youtube.com/@imbixu" target="_blank" rel="noopener noreferrer" class="polaroid-card polaroid-card-3" aria-label="I. M. Bixu (@imbixu) on YouTube">
+                <a href="https://www.youtube.com/@RawRawKnee" target="_blank" rel="noopener noreferrer" class="polaroid-card polaroid-card-3" aria-label="RawRawKnee (@RawRawKnee) on YouTube">
                   <!-- Wooden Clothespin Clip -->
                   <span class="wooden-clothespin" aria-hidden="true">
                     <svg viewBox="0 0 22 44" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -234,7 +239,7 @@
                   </span>
 
                   <div class="polaroid-photo-window">
-                    <img src="avatar3.jpg" alt="I. M. Bixu YouTube Avatar" class="polaroid-avatar-img" loading="lazy">
+                    <img src="avatar3.jpg" alt="RawRawKnee YouTube Avatar" class="polaroid-avatar-img" loading="lazy">
                     <div class="polaroid-fallback" aria-hidden="true">
                       <span class="worked-fallback-sheen"></span>
                       <span class="worked-fallback-icon"><i class="fa-brands fa-youtube"></i></span>
@@ -242,8 +247,8 @@
                   </div>
                   <div class="polaroid-chin">
                     <div class="polaroid-info">
-                      <span class="polaroid-channel-name">I. M. Bixu</span>
-                      <span class="polaroid-stats">4.49M Subs &bull; 703 Videos</span>
+                      <span class="polaroid-channel-name">RawRawKnee</span>
+                      <span class="polaroid-stats">335K Subs &bull; 236 Videos</span>
                     </div>
                   </div>
                 </a>
@@ -254,7 +259,53 @@
       </section>
 
       <!-- -----------------------------------------------------------------------
-           SECTION 3: DIRECT CONTACT (Midnight Arctic #070B14 — No Bg Video)
+           SECTION 3: FEATURED VIDEOS — SINGLE-ROW YOUTUBE THUMBNAIL GRID (#featured-videos-section)
+           ----------------------------------------------------------------------- -->
+      <section class="featured-videos-section rack-reveal" id="featured-videos-section">
+        <span class="section-eyebrow">SELECTED EDITS</span>
+        <h2 class="featured-videos-heading editorial-heading"><span class="heading-syne">Featured</span> <span class="heading-playfair">Videos</span></h2>
+
+        <div class="featured-videos-grid featured-yt-grid">
+          <!-- Card 1 -->
+          <button type="button" class="featured-yt-card" data-video-id="GZ6rsbIwh-k" aria-label="Play Featured YouTube Video 1">
+            <img src="https://img.youtube.com/vi/GZ6rsbIwh-k/maxresdefault.jpg" alt="Featured Video 1 Thumbnail" class="featured-yt-thumb" loading="lazy">
+            <span class="featured-yt-fallback" aria-hidden="true">
+              <span class="worked-fallback-sheen"></span>
+              <span class="featured-yt-slot-tag">VIDEO #01</span>
+            </span>
+            <span class="yt-play-badge" aria-hidden="true">
+              <i class="fa-solid fa-play"></i>
+            </span>
+          </button>
+
+          <!-- Card 2 -->
+          <button type="button" class="featured-yt-card" data-video-id="e-XXpsbQm7c" aria-label="Play Featured YouTube Video 2">
+            <img src="https://img.youtube.com/vi/e-XXpsbQm7c/maxresdefault.jpg" alt="Featured Video 2 Thumbnail" class="featured-yt-thumb" loading="lazy">
+            <span class="featured-yt-fallback" aria-hidden="true">
+              <span class="worked-fallback-sheen"></span>
+              <span class="featured-yt-slot-tag">VIDEO #02</span>
+            </span>
+            <span class="yt-play-badge" aria-hidden="true">
+              <i class="fa-solid fa-play"></i>
+            </span>
+          </button>
+
+          <!-- Card 3 -->
+          <button type="button" class="featured-yt-card" data-video-id="1wdhvUaq0I8" aria-label="Play Featured YouTube Video 3">
+            <img src="https://img.youtube.com/vi/1wdhvUaq0I8/maxresdefault.jpg" alt="Featured Video 3 Thumbnail" class="featured-yt-thumb" loading="lazy">
+            <span class="featured-yt-fallback" aria-hidden="true">
+              <span class="worked-fallback-sheen"></span>
+              <span class="featured-yt-slot-tag">VIDEO #03</span>
+            </span>
+            <span class="yt-play-badge" aria-hidden="true">
+              <i class="fa-solid fa-play"></i>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- -----------------------------------------------------------------------
+           SECTION 5: DIRECT CONTACT (Midnight Arctic #070B14 — No Bg Video)
            ----------------------------------------------------------------------- -->
       <section class="snap-section section-contact" id="contact">
         <div class="section-content">
@@ -422,6 +473,17 @@
       <div class="showreel-video-wrap">
         <video id="showreelVideo" src="bg2.mp4" controls playsinline preload="metadata"></video>
       </div>
+    </div>
+  </div>
+
+  <!-- Floating YouTube Popup Player Modal -->
+  <div class="yt-video-modal" id="ytVideoModal" role="dialog" aria-modal="true" aria-label="YouTube Video Player" hidden>
+    <div class="yt-modal-box">
+      <div class="yt-modal-topbar">
+        <a id="ytModalExternal" class="yt-modal-pill yt-modal-external" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YOUTUBE &#8599;</a>
+        <button type="button" id="ytModalClose" class="yt-modal-pill yt-modal-close" aria-label="Close Video">CLOSE &times;</button>
+      </div>
+      <iframe id="ytModalIframe" src="" title="Featured YouTube Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
     </div>
   </div>
 
