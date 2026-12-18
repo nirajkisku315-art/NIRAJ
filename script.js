@@ -148,24 +148,13 @@
 
 
   /* ----------------------------------------------------------------------------
-     5. BACKGROUND MUSIC (#bgMusic), SHOWREEL MODAL & CRYSTAL BUTTERFLY SFX
+     5. SHOWREEL MODAL & CRYSTAL BUTTERFLY SFX
      ---------------------------------------------------------------------------- */
-  const bgMusic = document.getElementById('bgMusic');
-  const audioToggle = document.getElementById('audioToggle');
   const showreelModal = document.getElementById('showreelModal');
   const showreelVideo = document.getElementById('showreelVideo');
   const closeShowreelBtn = document.getElementById('closeShowreelBtn');
 
-  let isMusicPlaying = false;
-  let isAudioEnabled = true; // Active once unlocked until muted via #audioToggle
-  let userInteracted = false;
   let audioCtx = null;
-  let wasMusicPlayingBeforeModal = false;
-
-  // Set smooth, pleasant default volume (0.35)
-  if (bgMusic) {
-    bgMusic.volume = 0.35;
-  }
 
   function unlockAudioContext() {
     if (!audioCtx) {
@@ -181,7 +170,7 @@
 
   // Delicate crystal chime / pop when touching or hitting the Blue Morpho butterfly
   function playButterflyChime(hpRemaining) {
-    if (!isAudioEnabled || !audioCtx || audioCtx.state !== 'running') return;
+    if (!audioCtx || audioCtx.state !== 'running') return;
 
     const now = audioCtx.currentTime;
     const pitchLadder = [1318.51, 1174.66, 1046.5, 987.77]; // E6, D6, C6, B5
@@ -214,7 +203,7 @@
 
   // Soft downward shimmer tone when the butterfly is defeated (0 HP)
   function playButterflyDefeatTone() {
-    if (!isAudioEnabled || !audioCtx || audioCtx.state !== 'running') return;
+    if (!audioCtx || audioCtx.state !== 'running') return;
 
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
@@ -243,95 +232,23 @@
     overtone.stop(now + 0.6);
   }
 
-  function updateMusicUI(playing) {
-    isMusicPlaying = playing;
-    if (audioToggle) {
-      audioToggle.classList.toggle('is-playing', playing);
-      audioToggle.setAttribute('title', playing ? 'Mute Music' : 'Play Music');
-      audioToggle.setAttribute('aria-label', playing ? 'Mute background music' : 'Play background music');
-    }
-  }
-
-  function playMusic() {
-    if (!bgMusic) return;
-    bgMusic.volume = 0.35;
-    const playPromise = bgMusic.play();
-    if (playPromise !== undefined) {
-      playPromise
-        .then(() => {
-          updateMusicUI(true);
-        })
-        .catch((err) => {
-          console.log('Background audio playback pending user interaction or file placement:', err.message);
-          updateMusicUI(false);
-        });
-    }
-  }
-
-  function pauseMusic() {
-    if (!bgMusic) return;
-    bgMusic.pause();
-    updateMusicUI(false);
-  }
-
-  // Unlock AudioContext & start ambient music on first user interaction
+  // Unlock AudioContext on first user interaction for butterfly SFX
   function handleFirstInteraction() {
     unlockAudioContext();
-    if (userInteracted) return;
-    userInteracted = true;
-
-    ['click', 'touchstart', 'pointerdown', 'scroll', 'wheel', 'keydown'].forEach((evt) => {
+    ['click', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
       window.removeEventListener(evt, handleFirstInteraction, { capture: true });
-      if (scrollContainer) {
-        scrollContainer.removeEventListener(evt, handleFirstInteraction, { capture: true });
-      }
     });
-
-    if (isAudioEnabled && (!showreelModal || !showreelModal.classList.contains('is-open'))) {
-      playMusic();
-    }
   }
 
-  ['click', 'touchstart', 'pointerdown', 'scroll', 'wheel', 'keydown'].forEach((evt) => {
+  ['click', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
     window.addEventListener(evt, handleFirstInteraction, { capture: true, passive: true });
   });
-
-  if (scrollContainer) {
-    ['scroll', 'wheel', 'touchstart'].forEach((evt) => {
-      scrollContainer.addEventListener(evt, handleFirstInteraction, { capture: true, passive: true });
-    });
-  }
-
-  // Navbar Liquid-Glass Equalizer Toggle Click
-  if (audioToggle) {
-    audioToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      userInteracted = true;
-      unlockAudioContext();
-      if (isMusicPlaying) {
-        isAudioEnabled = false;
-        pauseMusic();
-      } else {
-        isAudioEnabled = true;
-        playMusic();
-      }
-    });
-  }
-
-  if (bgMusic) {
-    bgMusic.addEventListener('play', () => updateMusicUI(true));
-    bgMusic.addEventListener('pause', () => updateMusicUI(false));
-  }
 
   // Showreel Popup Modal Controls
   const showreelTitleEl = document.getElementById('showreelTitle');
 
   function openShowreelModal(customTitle) {
     if (!showreelModal) return;
-    wasMusicPlayingBeforeModal = isMusicPlaying;
-    if (isMusicPlaying) {
-      pauseMusic();
-    }
 
     if (showreelTitleEl) {
       showreelTitleEl.textContent = typeof customTitle === 'string' && customTitle
@@ -364,11 +281,6 @@
         showreelModal.hidden = true;
       }
     }, 300);
-
-    if (wasMusicPlayingBeforeModal && isAudioEnabled) {
-      playMusic();
-    }
-    wasMusicPlayingBeforeModal = false;
   }
 
   if (closeShowreelBtn) {
@@ -393,7 +305,6 @@
   const ytModalExternal = document.getElementById('ytModalExternal');
   const ytModalClose = document.getElementById('ytModalClose');
   const featuredYtCards = document.querySelectorAll('.featured-yt-card');
-  let wasMusicPlayingBeforeYtModal = false;
 
   // Automatic YouTube Thumbnail Loader (maxresdefault.jpg -> hqdefault.jpg -> clean fallback)
   featuredYtCards.forEach((card) => {
@@ -436,11 +347,6 @@
   function openYtModal(videoId) {
     if (!ytVideoModal || !ytModalIframe || !videoId) return;
 
-    wasMusicPlayingBeforeYtModal = isMusicPlaying;
-    if (isMusicPlaying) {
-      pauseMusic();
-    }
-
     const encodedId = encodeURIComponent(videoId);
     ytModalIframe.src = `https://www.youtube.com/embed/${encodedId}?autoplay=1&rel=0`;
     if (ytModalExternal) {
@@ -466,11 +372,6 @@
         ytVideoModal.hidden = true;
       }
     }, 280);
-
-    if (wasMusicPlayingBeforeYtModal && isAudioEnabled) {
-      playMusic();
-    }
-    wasMusicPlayingBeforeYtModal = false;
   }
 
   featuredYtCards.forEach((card) => {
